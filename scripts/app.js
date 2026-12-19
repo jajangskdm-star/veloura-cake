@@ -243,9 +243,9 @@ function serviceIconSvg(index) {
 function formatReadablePhone(digits) {
   const clean = String(digits || "").replace(/\D/g, "");
   if (clean.startsWith("62") && clean.length >= 11) {
-    return `+62 ${clean.slice(2, 5)}-${clean.slice(5, 9)}-${clean.slice(9)} (Placeholder)`;
+    return `+62 ${clean.slice(2, 5)}-${clean.slice(5, 9)}-${clean.slice(9)}`;
   }
-  return `${digits} (Placeholder)`;
+  return `${digits}`;
 }
 
 function renderStaticSections() {

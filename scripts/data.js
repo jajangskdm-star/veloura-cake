@@ -1,11 +1,10 @@
 export const WA_CONFIG = {
-  // TODO: ganti dengan nomor WhatsApp asli toko (format internasional tanpa tanda +)
-  phoneNumber: "6281200000000",
+  phoneNumber: "6283172966402",
   storeName: "Veloura Cake",
   isDemo: true,
   demoNotice: "Nomor WhatsApp, harga, dan jadwal layanan merupakan data demo untuk keperluan tugas.",
-  operatingHours: "Selasa - Minggu, 09.00 - 18.00 WIB (Contoh)",
-  pickupLocation: "Area Dapur Demo, Bandung (Contoh)",
+  operatingHours: "Selasa - Minggu, 09.00 - 18.00 WIB",
+  pickupLocation: "Area Dapur Demo, Bandung",
 };
 
 export const CATEGORIES = [

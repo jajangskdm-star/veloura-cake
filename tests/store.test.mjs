@@ -44,7 +44,7 @@ function runTest(name, fn) {
 }
 
 runTest("catalog data integrity and category counts", () => {
-  assert.equal(WA_CONFIG.phoneNumber, "6281200000000");
+  assert.equal(WA_CONFIG.phoneNumber, "6283172966402");
   assert.equal(CATEGORIES.length, 5);
   assert.equal(PRODUCTS.length, 8);
   assert.equal(SERVICE_POINTS.length, 3);
@@ -193,8 +193,8 @@ runTest("toggleFavorite adds and removes uniquely", () => {
 
 runTest("WhatsApp URL and messages encode special characters and match spec", () => {
   const rawMessage = 'Catatan: A & B #1\n"Selamat!"';
-  const url = buildWhatsAppUrl("+62 812-0000-0000", rawMessage);
-  assert.ok(url.startsWith("https://wa.me/6281200000000?text="));
+  const url = buildWhatsAppUrl("+62 831-7296-6402", rawMessage);
+  assert.ok(url.startsWith("https://wa.me/6283172966402?text="));
   const encodedPart = url.split("?text=")[1];
   assert.equal(decodeURIComponent(encodedPart), rawMessage);
 
