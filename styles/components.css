@@ -11,50 +11,8 @@
   color: var(--color-bg-surface);
 }
 
-/* 1. Announcement Bar (3-column desktop bar matching reference) */
-.announcement-bar {
-  background-color: var(--color-cocoa-900);
-  color: var(--color-bg-canvas);
-  font-size: var(--text-xs);
-  line-height: 1.35;
-  padding-block: 10px;
-}
-
-.announcement-bar__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2) var(--space-5);
-  text-align: center;
-}
-
-@media (min-width: 780px) {
-  .announcement-bar__inner {
-    justify-content: space-between;
-    text-align: left;
-  }
-}
-
-.announcement-bar__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.announcement-bar__item--center {
-  display: none;
-}
-
-@media (min-width: 780px) {
-  .announcement-bar__item--center {
-    display: inline-flex;
-    color: var(--color-gold-400);
-    font-weight: 700;
-  }
-}
-
-.announcement-bar__link {
+/* 1. Footer WhatsApp link */
+.footer-wa-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -64,7 +22,7 @@
   text-underline-offset: 3px;
 }
 
-.announcement-bar__link:hover {
+.footer-wa-link:hover {
   color: var(--color-bg-surface);
 }
 
@@ -101,13 +59,13 @@
 }
 
 .navbar__logo {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-pill);
-  object-fit: cover;
-  object-position: center;
-  border: 1.5px solid rgba(59, 29, 18, 0.14);
-  background-color: var(--color-logo-cream);
+  width: 80px;
+  height: 53px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
   flex-shrink: 0;
 }
 
@@ -1344,12 +1302,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
-  padding: 0;
+  width: 84px;
+  height: 56px;
+  padding: 4px 6px;
   overflow: hidden;
-  border-radius: var(--radius-pill);
-  border: 2px solid var(--color-gold-400);
+  border-radius: 14px;
+  border: 1.5px solid var(--color-gold-400);
   background-color: var(--color-logo-cream);
   flex-shrink: 0;
 }
@@ -1357,8 +1315,7 @@
 .footer-logo-badge img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
 }
 
 .footer-logo-wordmark {
