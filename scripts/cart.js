@@ -18,10 +18,38 @@ export function makeLineKey(productId, note = "") {
   return `${productId}::${normalizeNote(note)}`;
 }
 
+export function sanitizeCartItems(items) {
+  if (!Array.isArray(items)) return [];
+  const merged = [];
+  const indexByKey = new Map();
+
+  for (const raw of items) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    if (typeof raw.productId !== "string" || raw.productId.trim() === "") continue;
+    if (typeof raw.qty !== "number" || !Number.isFinite(raw.qty)) continue;
+    const qty = Math.floor(raw.qty);
+    if (qty <= 0) continue;
+
+    const productId = raw.productId;
+    const note = cleanDisplayNote(raw.note);
+    const lineKey = makeLineKey(productId, note);
+
+    if (indexByKey.has(lineKey)) {
+      const idx = indexByKey.get(lineKey);
+      merged[idx] = { ...merged[idx], qty: merged[idx].qty + qty };
+    } else {
+      indexByKey.set(lineKey, merged.length);
+      merged.push({ lineKey, productId, qty, note });
+    }
+  }
+
+  return merged;
+}
+
 export function addToCart(items, productId, qty = 1, note = "") {
-  const current = Array.isArray(items) ? items : [];
-  const safeQty = Number.isFinite(qty) && qty > 0 ? Math.floor(qty) : 0;
-  if (!productId || safeQty <= 0) return current.slice();
+  const current = sanitizeCartItems(items);
+  const safeQty = typeof qty === "number" && Number.isFinite(qty) && qty > 0 ? Math.floor(qty) : 0;
+  if (typeof productId !== "string" || !productId.trim() || safeQty <= 0) return current;
 
   const displayNote = cleanDisplayNote(note);
   const lineKey = makeLineKey(productId, displayNote);
@@ -45,8 +73,8 @@ export function addToCart(items, productId, qty = 1, note = "") {
 }
 
 export function updateItemQty(items, lineKey, nextQty) {
-  const current = Array.isArray(items) ? items : [];
-  const safeQty = Number.isFinite(nextQty) ? Math.floor(nextQty) : 0;
+  const current = sanitizeCartItems(items);
+  const safeQty = typeof nextQty === "number" && Number.isFinite(nextQty) ? Math.floor(nextQty) : 0;
   if (safeQty <= 0) {
     return current.filter((item) => item.lineKey !== lineKey);
   }
@@ -56,10 +84,10 @@ export function updateItemQty(items, lineKey, nextQty) {
 }
 
 export function updateItemNote(items, lineKey, nextNote) {
-  const current = Array.isArray(items) ? items : [];
+  const current = sanitizeCartItems(items);
   const targetIndex = current.findIndex((item) => item.lineKey === lineKey);
   if (targetIndex === -1) {
-    return { items: current.slice(), merged: false };
+    return { items: current, merged: false };
   }
 
   const target = current[targetIndex];
@@ -68,7 +96,7 @@ export function updateItemNote(items, lineKey, nextNote) {
 
   if (nextKey === target.lineKey) {
     if (displayNote === target.note) {
-      return { items: current.slice(), merged: false };
+      return { items: current, merged: false };
     }
     const updated = current.map((item, idx) =>
       idx === targetIndex ? { ...item, note: displayNote } : item
@@ -98,12 +126,11 @@ export function updateItemNote(items, lineKey, nextNote) {
 }
 
 export function removeItem(items, lineKey) {
-  const current = Array.isArray(items) ? items : [];
-  return current.filter((item) => item.lineKey !== lineKey);
+  return sanitizeCartItems(items).filter((item) => item.lineKey !== lineKey);
 }
 
 export function calculateCartTotals(items, products) {
-  const current = Array.isArray(items) ? items : [];
+  const current = sanitizeCartItems(items);
   const catalog = Array.isArray(products) ? products : [];
   const productMap = new Map(catalog.map((product) => [product.id, product]));
 
@@ -112,20 +139,18 @@ export function calculateCartTotals(items, products) {
   let subtotal = 0;
 
   for (const item of current) {
-    if (!item || typeof item.productId !== "string") continue;
     const product = productMap.get(item.productId);
-    const qty = Number.isFinite(item.qty) ? Math.floor(item.qty) : 0;
-    if (!product || qty <= 0) continue;
+    if (!product) continue;
 
-    const lineSubtotal = product.price * qty;
-    totalQty += qty;
+    const lineSubtotal = product.price * item.qty;
+    totalQty += item.qty;
     subtotal += lineSubtotal;
     lines.push({
-      lineKey: item.lineKey || makeLineKey(item.productId, item.note || ""),
+      lineKey: item.lineKey,
       productId: product.id,
       product,
-      qty,
-      note: cleanDisplayNote(item.note || ""),
+      qty: item.qty,
+      note: item.note,
       lineSubtotal,
     });
   }

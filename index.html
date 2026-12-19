@@ -254,28 +254,28 @@
               <div class="field-group">
                 <label class="field-label" for="co-name">Nama pemesan</label>
                 <input class="field-input" id="co-name" name="name" type="text" placeholder="Nama lengkap Anda" autocomplete="name" required>
-                <span class="field-error" id="err-co-name" hidden></span>
+                <span class="field-error" id="err-co-name" role="alert" hidden></span>
               </div>
 
               <div class="field-group">
                 <label class="field-label" for="co-type">Jenis acara atau kue</label>
                 <select class="field-select" id="co-type" name="eventType" required></select>
-                <span class="field-error" id="err-co-type" hidden></span>
+                <span class="field-error" id="err-co-type" role="alert" hidden></span>
               </div>
             </div>
 
             <div class="field-group">
               <label class="field-label" for="co-date">Tanggal rencana (minimal H-1)</label>
-              <input class="field-input" id="co-date" name="eventDate" type="date" required>
+              <input class="field-input" id="co-date" name="eventDate" type="date" aria-describedby="hint-co-date" required>
               <span class="field-hint" id="hint-co-date">Pilih tanggal minimal besok agar kue dapat disiapkan segar.</span>
-              <span class="field-error" id="err-co-date" hidden></span>
+              <span class="field-error" id="err-co-date" role="alert" hidden></span>
             </div>
 
             <div class="field-group">
               <label class="field-label" for="co-note">Catatan singkat (opsional)</label>
-              <textarea class="field-textarea" id="co-note" name="note" maxlength="250" placeholder="Contoh: dominan pink lembut, tulisan ucapan di atas kue"></textarea>
-              <span class="field-hint">Maksimal 250 karakter.</span>
-              <span class="field-error" id="err-co-note" hidden></span>
+              <textarea class="field-textarea" id="co-note" name="note" maxlength="250" aria-describedby="hint-co-note" placeholder="Contoh: dominan pink lembut, tulisan ucapan di atas kue"></textarea>
+              <span class="field-hint" id="hint-co-note">Maksimal 250 karakter.</span>
+              <span class="field-error" id="err-co-note" role="alert" hidden></span>
             </div>
 
             <div>

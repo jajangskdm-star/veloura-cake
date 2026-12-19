@@ -14,6 +14,7 @@ import {
   STORAGE_KEYS,
   normalizeNote,
   makeLineKey,
+  sanitizeCartItems,
   addToCart,
   updateItemQty,
   updateItemNote,
@@ -152,6 +153,32 @@ runTest("storage helpers handle corrupt JSON and blocked storage gracefully", ()
   };
   assert.deepEqual(loadState(throwingStorage, "k", ["fallback"]), ["fallback"]);
   assert.equal(saveState(throwingStorage, "k", [1, 2]), false);
+});
+
+runTest("sanitizeCartItems repairs corrupted elements and mutators survive null entries", () => {
+  const dirty = [
+    null,
+    "oops",
+    { productId: "vc-01", qty: -2, note: "" },
+    { productId: "vc-01", qty: "1", note: "" },
+    { productId: "vc-01", qty: 2, note: "Selamat" },
+    { lineKey: "stale-key", productId: "vc-01", qty: 1, note: "  selamat " },
+    { productId: 123, qty: 2, note: "" },
+    { productId: "vc-06", qty: Number.NaN, note: "" },
+  ];
+  const clean = sanitizeCartItems(dirty);
+  assert.equal(clean.length, 1);
+  assert.equal(clean[0].lineKey, "vc-01::selamat");
+  assert.equal(clean[0].qty, 3);
+  assert.equal(clean[0].note, "Selamat");
+
+  const withNull = [null, { lineKey: "vc-01::", productId: "vc-01", qty: 1, note: "" }];
+  const afterAdd = addToCart(withNull, "vc-01", 1, "");
+  assert.equal(afterAdd.length, 1);
+  assert.equal(afterAdd[0].qty, 2);
+  assert.equal(updateItemQty(withNull, "vc-01::", 3).length, 1);
+  assert.equal(updateItemNote(withNull, "vc-01::", "Hi").items[0].note, "Hi");
+  assert.equal(removeItem(withNull, "vc-01::").length, 0);
 });
 
 runTest("toggleFavorite adds and removes uniquely", () => {

@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-19T22:23:40.507Z",
+        "reason": "user confirmed: DESIGN.md approved by user (ya)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-12-19T22:23:40.881Z",
+        "reason": "user confirmed: DESIGN.md approved by user (ya)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-19T22:24:01.660Z",
+        "reason": "user confirmed: opsi 2 Warm Cream selected to match uploaded Veloura Cake logo"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "design-system.html"
+        ],
+        "createdAt": "2026-12-19T22:24:01.997Z",
+        "reason": "user confirmed: opsi 2 Warm Cream selected to match uploaded Veloura Cake logo"
+      }
+    ]
+  }
+}

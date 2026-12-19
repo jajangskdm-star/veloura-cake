@@ -11,6 +11,7 @@ import {
 } from "./data.js";
 import {
   STORAGE_KEYS,
+  sanitizeCartItems,
   addToCart,
   updateItemQty,
   updateItemNote,
@@ -50,7 +51,7 @@ function getSafeStorage() {
 const storage = getSafeStorage();
 
 const state = {
-  cart: loadState(storage, STORAGE_KEYS.cart, []),
+  cart: sanitizeCartItems(loadState(storage, STORAGE_KEYS.cart, [])),
   favorites: loadState(storage, STORAGE_KEYS.favorites, []),
   activeCategory: "all",
   searchQuery: "",
@@ -207,7 +208,11 @@ function handleDialogKeydown(event) {
     if (focusables.length === 0) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
+    const inside = activeDialog.contains(document.activeElement);
+    if (!inside) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
@@ -582,15 +587,33 @@ function persistFavorites() {
   saveState(storage, STORAGE_KEYS.favorites, state.favorites);
 }
 
+function restoreFocusByAttr(container, attrName, attrValue, fallbackEl) {
+  if (container && attrName && attrValue !== undefined) {
+    const candidates = container.querySelectorAll(`[${attrName}]`);
+    for (const el of candidates) {
+      if (el.getAttribute(attrName) === attrValue) {
+        el.focus();
+        return;
+      }
+    }
+  }
+  fallbackEl?.focus?.();
+}
+
 function clearCustomOrderErrors() {
   const fields = [
-    [els.coName, "err-co-name"],
-    [els.coType, "err-co-type"],
-    [els.coDate, "err-co-date"],
-    [els.coNote, "err-co-note"],
+    [els.coName, "err-co-name", ""],
+    [els.coType, "err-co-type", ""],
+    [els.coDate, "err-co-date", "hint-co-date"],
+    [els.coNote, "err-co-note", "hint-co-note"],
   ];
-  for (const [input, errId] of fields) {
+  for (const [input, errId, hintId] of fields) {
     input.removeAttribute("aria-invalid");
+    if (hintId) {
+      input.setAttribute("aria-describedby", hintId);
+    } else {
+      input.removeAttribute("aria-describedby");
+    }
     const errEl = document.getElementById(errId);
     if (errEl) {
       errEl.textContent = "";
@@ -601,16 +624,17 @@ function clearCustomOrderErrors() {
 
 function showCustomOrderErrors(errors) {
   const map = [
-    ["name", els.coName, "err-co-name"],
-    ["eventType", els.coType, "err-co-type"],
-    ["eventDate", els.coDate, "err-co-date"],
-    ["note", els.coNote, "err-co-note"],
+    ["name", els.coName, "err-co-name", ""],
+    ["eventType", els.coType, "err-co-type", ""],
+    ["eventDate", els.coDate, "err-co-date", "hint-co-date"],
+    ["note", els.coNote, "err-co-note", "hint-co-note"],
   ];
   let firstInvalid = null;
-  for (const [key, input, errId] of map) {
+  for (const [key, input, errId, hintId] of map) {
     const msg = errors[key];
     if (!msg) continue;
     input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", hintId ? `${hintId} ${errId}` : errId);
     const errEl = document.getElementById(errId);
     if (errEl) {
       errEl.textContent = `! ${msg}`;
@@ -696,12 +720,15 @@ function bindEvents() {
     const catId = btn.dataset.category;
     const next = state.activeCategory === catId ? "all" : catId;
     setCategoryFilter(next, true);
+    restoreFocusByAttr(els.categoryGrid, "data-category", catId, null);
   });
 
   els.categoryChips.addEventListener("click", (event) => {
     const chip = event.target.closest("[data-filter-chip]");
     if (!chip) return;
-    setCategoryFilter(chip.dataset.filterChip, false);
+    const chipId = chip.dataset.filterChip;
+    setCategoryFilter(chipId, false);
+    restoreFocusByAttr(els.categoryChips, "data-filter-chip", chipId, null);
   });
 
   els.catalogSearch.addEventListener("input", () => {
@@ -750,6 +777,12 @@ function bindEvents() {
       persistFavorites();
       renderCategoryChips();
       renderProducts();
+      restoreFocusByAttr(
+        els.productGrid,
+        "data-toggle-fav",
+        productId,
+        els.productGrid.querySelector('[data-action="reset-filters"]') || els.catalogSearch
+      );
       if (product) {
         showToast(
           wasFav
@@ -794,6 +827,12 @@ function bindEvents() {
       state.cart = updateItemQty(state.cart, key, item.qty - 1);
       persistCart();
       renderCartDrawer();
+      restoreFocusByAttr(
+        els.cartBody,
+        "data-cart-dec",
+        key,
+        els.cartBody.querySelector('[data-action="go-catalog"]') || els.closeCartBtn
+      );
       return;
     }
 
@@ -805,6 +844,7 @@ function bindEvents() {
       state.cart = updateItemQty(state.cart, key, item.qty + 1);
       persistCart();
       renderCartDrawer();
+      restoreFocusByAttr(els.cartBody, "data-cart-inc", key, els.closeCartBtn);
       return;
     }
 
@@ -813,6 +853,11 @@ function bindEvents() {
       state.cart = removeItem(state.cart, removeBtn.dataset.cartRemove);
       persistCart();
       renderCartDrawer();
+      const nextControl =
+        els.cartBody.querySelector("[data-cart-remove]") ||
+        els.cartBody.querySelector('[data-action="go-catalog"]') ||
+        els.closeCartBtn;
+      nextControl?.focus?.();
       showToast("Item dihapus dari keranjang.");
     }
   });
@@ -820,13 +865,36 @@ function bindEvents() {
   els.cartBody.addEventListener("change", (event) => {
     const noteInput = event.target.closest("[data-cart-note]");
     if (!noteInput) return;
-    const key = noteInput.dataset.cartNote;
-    const result = updateItemNote(state.cart, key, noteInput.value);
+    const oldKey = noteInput.dataset.cartNote;
+    const result = updateItemNote(state.cart, oldKey, noteInput.value);
     state.cart = result.items;
     persistCart();
-    renderCartDrawer();
+
     if (result.merged) {
+      renderCartDrawer();
       showToast("Catatan sama ditemukan. Jumlah kue digabungkan.");
+      return;
+    }
+
+    // Update row key attributes in place so blur->change never cancels an immediate click.
+    const rowEl = noteInput.closest(".cart-item");
+    if (rowEl) {
+      const { lines, subtotal } = calculateCartTotals(state.cart, PRODUCTS);
+      const updatedLine = lines.find((line) => line.productId === oldKey.split("::")[0] && line.note === noteInput.value.trim().replace(/\s+/g, " ").slice(0, 120));
+      const newKey = updatedLine ? updatedLine.lineKey : oldKey;
+      rowEl.dataset.lineKey = newKey;
+      noteInput.dataset.cartNote = newKey;
+      if (updatedLine) noteInput.value = updatedLine.note;
+      const decEl = rowEl.querySelector("[data-cart-dec]");
+      const incEl = rowEl.querySelector("[data-cart-inc]");
+      const remEl = rowEl.querySelector("[data-cart-remove]");
+      if (decEl) decEl.dataset.cartDec = newKey;
+      if (incEl) incEl.dataset.cartInc = newKey;
+      if (remEl) remEl.dataset.cartRemove = newKey;
+      els.cartWaBtn.href = buildWhatsAppUrl(
+        WA_CONFIG.phoneNumber,
+        buildCartMessage(lines, subtotal, WA_CONFIG.storeName)
+      );
     }
   });
 
