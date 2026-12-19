@@ -66,6 +66,7 @@ const state = {
 let activeDialog = null;
 let dialogTrigger = null;
 let toastTimer = null;
+let storageWarned = false;
 
 const els = {
   navbar: document.getElementById("site-navbar"),
@@ -136,19 +137,21 @@ async function copyText(text) {
   } catch {
     // Fallback below
   }
+  const prevFocus = document.activeElement;
+  const temp = document.createElement("textarea");
   try {
-    const temp = document.createElement("textarea");
     temp.value = text;
     temp.setAttribute("readonly", "");
     temp.style.position = "fixed";
     temp.style.left = "-9999px";
     document.body.appendChild(temp);
     temp.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(temp);
-    return ok;
+    return document.execCommand("copy");
   } catch {
     return false;
+  } finally {
+    temp.remove();
+    prevFocus?.focus?.();
   }
 }
 
@@ -383,8 +386,8 @@ function renderProducts() {
     const isFavEmpty = state.activeCategory === "favorites" && state.searchQuery.trim() === "";
     const title = isFavEmpty ? "Belum ada kue favorit" : "Kue tidak ditemukan";
     const desc = isFavEmpty
-      ? "Ketuk ikon hati pada kartu kue untuk menyimpan pilihan favorit Anda di perangkat ini."
-      : "Tidak ada kue yang cocok dengan kata kunci atau filter aktif saat ini.";
+      ? "Ketuk ikon hati pada kartu kue untuk menyimpan favorit di perangkat ini."
+      : "Ubah kata kunci atau reset filter untuk melihat semua kue.";
     const actionLabel = isFavEmpty ? "Lihat Semua Kue" : "Reset Filter";
 
     els.productGrid.innerHTML = `
@@ -580,11 +583,19 @@ function setCategoryFilter(categoryId, shouldScroll = false) {
 }
 
 function persistCart() {
-  saveState(storage, STORAGE_KEYS.cart, state.cart);
+  const ok = saveState(storage, STORAGE_KEYS.cart, state.cart);
+  if (!ok && !storageWarned) {
+    storageWarned = true;
+    showToast("Penyimpanan browser diblokir. Keranjang tetap aktif selama tab terbuka.");
+  }
 }
 
 function persistFavorites() {
-  saveState(storage, STORAGE_KEYS.favorites, state.favorites);
+  const ok = saveState(storage, STORAGE_KEYS.favorites, state.favorites);
+  if (!ok && !storageWarned) {
+    storageWarned = true;
+    showToast("Penyimpanan browser diblokir. Favorit tetap aktif selama tab terbuka.");
+  }
 }
 
 function restoreFocusByAttr(container, attrName, attrValue, fallbackEl) {
@@ -932,6 +943,15 @@ function bindEvents() {
     window.open(waUrl, "_blank", "noopener,noreferrer");
     showToast("Pesan konsultasi siap dikirim ke WhatsApp.");
   });
+
+  const resetCoResult = () => {
+    if (!els.coResult.hidden) {
+      els.coResult.hidden = true;
+      state.lastCustomOrderMessage = "";
+    }
+  };
+  els.coForm.addEventListener("input", resetCoResult);
+  els.coForm.addEventListener("change", resetCoResult);
 
   els.coCopyBtn.addEventListener("click", async () => {
     if (!state.lastCustomOrderMessage) return;

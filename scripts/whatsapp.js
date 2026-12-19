@@ -33,7 +33,7 @@ export function buildDirectProductMessage(
   const lines = [
     `Halo ${storeName}, saya ingin pesan langsung (Demo Tugas):`,
     "",
-    `- ${product.name} (${product.unit}) x${safeQty}`,
+    `- ${product?.name || ""} (${product?.unit || ""}) x${safeQty}`,
     `- Estimasi Subtotal: ${formatRupiah(total)}`,
   ];
   if (cleanNote) {
@@ -82,8 +82,18 @@ export function validateCustomOrder(input, now = new Date()) {
   const minDate = getMinOrderDateString(now);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate)) {
     errors.eventDate = "Pilih tanggal rencana pengambilan atau pengiriman.";
-  } else if (eventDate < minDate) {
-    errors.eventDate = `Pemesanan minimal H-1 dari hari ini (paling cepat ${minDate}).`;
+  } else {
+    const [y, m, d] = eventDate.split("-").map(Number);
+    const parsed = new Date(y, m - 1, d);
+    const isRealDate =
+      parsed.getFullYear() === y &&
+      parsed.getMonth() === m - 1 &&
+      parsed.getDate() === d;
+    if (!isRealDate) {
+      errors.eventDate = "Tanggal yang dipilih tidak valid.";
+    } else if (eventDate < minDate) {
+      errors.eventDate = `Pemesanan minimal H-1 dari hari ini (paling cepat ${minDate}).`;
+    }
   }
 
   if (note.length > 250) {

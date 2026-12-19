@@ -7,7 +7,7 @@ const MAX_NOTE_LENGTH = 120;
 
 export function cleanDisplayNote(note) {
   if (typeof note !== "string") return "";
-  return note.trim().replace(/\s+/g, " ").slice(0, MAX_NOTE_LENGTH);
+  return note.trim().replace(/\s+/g, " ").slice(0, MAX_NOTE_LENGTH).trim();
 }
 
 export function normalizeNote(note) {

@@ -12,6 +12,7 @@ import {
 } from "../scripts/data.js";
 import {
   STORAGE_KEYS,
+  cleanDisplayNote,
   normalizeNote,
   makeLineKey,
   sanitizeCartItems,
@@ -204,7 +205,8 @@ runTest("WhatsApp URL and messages encode special characters and match spec", ()
   assert.ok(cartMsg.includes("Strawberry Shortcake"));
   assert.ok(cartMsg.includes("Classic Tiramisu Box"));
   assert.ok(cartMsg.includes("Catatan: Selamat Ulang Tahun"));
-  assert.ok(cartMsg.includes("Estimasi Total: Rp 381.000"));
+  assert.equal(cartMsg.includes("Estimasi Total: Rp 381.000"), true);
+  assert.equal((cartMsg.match(/Catatan:/g) || []).length, 1);
 
   const directWithNote = buildDirectProductMessage(PRODUCTS[0], 2, "Happy Birthday");
   assert.ok(directWithNote.includes("Strawberry Shortcake"));
@@ -281,6 +283,43 @@ runTest("Custom order H-1 date validation and optional blank note", () => {
     note: "Dominan pink lembut",
   });
   assert.ok(msgWithNote.includes("Catatan: Dominan pink lembut"));
+
+  const impossibleFeb = validateCustomOrder(
+    {
+      name: "Dina",
+      eventType: CUSTOM_ORDER_OPTIONS[0],
+      eventDate: "2026-02-31",
+      note: "",
+    },
+    now
+  );
+  assert.equal(impossibleFeb.valid, false);
+  assert.ok(impossibleFeb.errors.eventDate);
+
+  const impossibleMonth = validateCustomOrder(
+    {
+      name: "Dina",
+      eventType: CUSTOM_ORDER_OPTIONS[0],
+      eventDate: "2026-13-45",
+      note: "",
+    },
+    now
+  );
+  assert.equal(impossibleMonth.valid, false);
+  assert.ok(impossibleMonth.errors.eventDate);
+});
+
+runTest("cleanDisplayNote trims trailing space at 120-char boundary and casing edit stays unmerged", () => {
+  const boundaryInput = `${"a".repeat(119)} bbb`;
+  const cleaned = cleanDisplayNote(boundaryInput);
+  assert.equal(cleaned.length, 119);
+  assert.equal(cleaned.endsWith(" "), false);
+  assert.equal(cleanDisplayNote(cleaned), cleaned);
+
+  const cart = addToCart([], "vc-01", 1, "selamat");
+  const casingEdit = updateItemNote(cart, cart[0].lineKey, "Selamat");
+  assert.equal(casingEdit.merged, false);
+  assert.equal(casingEdit.items[0].note, "Selamat");
 });
 
 console.log(`ALL ${passed} TESTS PASSED`);

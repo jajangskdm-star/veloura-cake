@@ -63,7 +63,7 @@ export const PRODUCTS = [
     width: 1152,
     height: 864,
     alt: "Strawberry Shortcake ukuran 16 cm dengan stroberi segar",
-    description: "Sponge vanila lembut berlapis krim segar, drizzle stroberi, dan buah stroberi utuh.",
+    description: "Sponge vanila dengan krim segar, siram stroberi, dan buah stroberi utuh.",
   },
   {
     id: "vc-02",
@@ -76,7 +76,7 @@ export const PRODUCTS = [
     width: 1152,
     height: 864,
     alt: "Belgian Cocoa Cake dengan siraman ganache cokelat gelap",
-    description: "Kue cokelat pekat dengan ganache cokelat gelap mengilap dan serutan cokelat.",
+    description: "Kue cokelat pekat dengan ganache cokelat gelap dan serutan cokelat.",
   },
   {
     id: "vc-03",
@@ -89,7 +89,7 @@ export const PRODUCTS = [
     width: 1152,
     height: 864,
     alt: "Potongan Red Velvet Cake berlapis cream cheese",
-    description: "Potongan red velvet lembap dengan lapisan cream cheese tebal dan taburan remah.",
+    description: "Sponge red velvet lembap dengan krim keju tebal dan taburan remah.",
   },
   {
     id: "vc-04",
@@ -102,7 +102,7 @@ export const PRODUCTS = [
     width: 1152,
     height: 864,
     alt: "Potongan Matcha Mascarpone Cake dengan taburan bubuk matcha",
-    description: "Lapisan sponge matcha lembut berpadu krim mascarpone ringan dan taburan matcha.",
+    description: "Sponge matcha berpadu krim mascarpone ringan dan taburan bubuk matcha.",
   },
   {
     id: "vc-05",
@@ -115,7 +115,7 @@ export const PRODUCTS = [
     width: 1152,
     height: 864,
     alt: "Kotak isi 6 cupcakes vanila dengan buttercream stroberi",
-    description: "Enam cupcake vanila dengan swirl buttercream stroberi-vanila dan potongan stroberi.",
+    description: "Enam cupcake vanila dengan buttercream stroberi-vanila dan potongan stroberi.",
   },
   {
     id: "vc-06",
@@ -128,7 +128,7 @@ export const PRODUCTS = [
     width: 1152,
     height: 864,
     alt: "Classic Tiramisu dalam dessert box kotak bening",
-    description: "Sponge berlapis sirup espresso, krim mascarpone dingin, dan taburan bubuk kakao.",
+    description: "Sponge sirup espresso, krim mascarpone dingin, dan taburan bubuk kakao.",
   },
   {
     id: "vc-07",
@@ -141,7 +141,7 @@ export const PRODUCTS = [
     width: 1152,
     height: 864,
     alt: "Strawberry Cheesecake dalam dessert box dengan selai stroberi",
-    description: "Dasar biskuit mentega, lapisan cheesecake creamy, selai stroberi, dan irisan buah.",
+    description: "Biskuit mentega, lapisan cheesecake lembut, selai stroberi, dan irisan buah.",
   },
   {
     id: "vc-08",
@@ -154,7 +154,7 @@ export const PRODUCTS = [
     width: 1152,
     height: 864,
     alt: "Set croissant mentega almond dan cookies cokelat chunk",
-    description: "Kombinasi 2 croissant mentega almond renyah dan 2 cookies cokelat chunk tebal.",
+    description: "Dua croissant mentega almond dan dua cookies cokelat chunk dalam satu kotak.",
   },
 ];
 
@@ -162,7 +162,7 @@ export const PROMO_PACKAGE = {
   label: "Paket Hampers Demo",
   title: "Paket Hampers Kue Mini & Cupcakes",
   description:
-    "Pilihan bingkisan berisi kue stroberi mini, cupcakes buttercream, dan kotak pita untuk hadiah spesial. Isi dan harga dikonfirmasi langsung melalui WhatsApp (data demo tugas).",
+    "Bingkisan berisi kue stroberi mini, cupcakes buttercream, dan kotak pita. Kami konfirmasi isi dan harga lewat WhatsApp (data demo tugas).",
   image: "assets/images/promo-hampers.jpg",
   width: 1344,
   height: 756,
@@ -179,39 +179,39 @@ export const CUSTOM_ORDER_OPTIONS = [
 
 export const SERVICE_POINTS = [
   {
-    title: "Dibuat Fresh per Pesanan",
-    description: "Setiap kue dipanggang dan dirangkai mendekati jadwal pengambilan agar krim dan sponge tetap lembut.",
+    title: "Panggang per Pesanan",
+    description: "Kami memanggang kue mendekati jadwal ambil agar krim dan sponge tetap segar.",
   },
   {
-    title: "Pre-order Fleksibel H-1",
-    description: "Pesan minimal satu hari sebelum acara untuk menyiapkan pilihan rasa dan kemasan yang rapi.",
+    title: "Pre-order H-1",
+    description: "Kirim pesanan minimal satu hari sebelum acara supaya rasa dan kemasan siap tepat waktu.",
   },
   {
-    title: "Konsultasi Ucapan via WA",
-    description: "Diskusikan tulisan di atas kue, kartu ucapan, atau penyesuaian tema acara langsung lewat chat.",
+    title: "Catatan Ucapan via WA",
+    description: "Tulis ucapan kue, kartu kado, atau tema acara lewat chat WhatsApp kami.",
   },
 ];
 
 export const WHY_ITEMS = [
   {
     number: "01",
-    title: "Bahan Pilihan Harian",
-    description: "Menggunakan stroberi segar, krim vanila lembut, dan cokelat pekat untuk menjaga rasa di setiap lapisan.",
+    title: "Bahan Harian Segar",
+    description: "Kami memilih stroberi segar, krim vanila ringan, dan cokelat pekat untuk setiap lapis kue.",
   },
   {
     number: "02",
-    title: "Desain Custom Sesuai Acara",
-    description: "Pilihan warna frosting dan catatan ucapan dapat disesuaikan dengan momen ulang tahun maupun bingkisan.",
+    title: "Custom Sesuai Acara",
+    description: "Anda dapat meminta warna frosting dan teks ucapan untuk ulang tahun atau bingkisan.",
   },
   {
     number: "03",
-    title: "Kemasan Aman Bawa",
-    description: "Setiap kotak cake dan dessert box dikemas tertutup rapat agar bentuk kue tetap terjaga sampai tujuan.",
+    title: "Kemasan Rapat",
+    description: "Kami mengemas cake dan dessert box dalam kotak tertutup agar bentuk kue tetap utuh saat dibawa.",
   },
   {
     number: "04",
-    title: "Pesan Cepat Tanpa Ribet",
-    description: "Tidak perlu membuat akun. Pilih kue di keranjang, lalu kirim ringkasan pesanan langsung ke WhatsApp.",
+    title: "Pesan Tanpa Akun",
+    description: "Pilih kue di keranjang, lalu kirim ringkasan pesanan ke WhatsApp kami.",
   },
 ];
 
