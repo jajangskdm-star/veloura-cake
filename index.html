@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Veloura Cake | Kue Artisanal Pesan via WhatsApp</title>
-  <meta name="description" content="Katalog storefront kue artisanal Veloura Cake (proyek tugas): whole cake, slice cake, cupcakes, dessert box, dan pastry dengan pemesanan langsung ke WhatsApp.">
+  <meta name="description" content="Katalog storefront kue artisanal Veloura Cake: whole cake, slice cake, cupcakes, dessert box, dan pastry dengan pemesanan langsung ke WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/main.css">
@@ -17,8 +17,22 @@
 
   <div class="announcement-bar surface-dark">
     <div class="container announcement-bar__inner">
-      <span>Pre-order minimal H-1 (Demo Tugas). Kami terima pesanan lewat WhatsApp.</span>
-      <a class="announcement-bar__link" href="#promo">Lihat Paket Hampers</a>
+      <span class="announcement-bar__item">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <path d="M8 3v4M16 3v4M3 10h18"/>
+        </svg>
+        <span>Pre-order H-1 setiap hari</span>
+      </span>
+      <span class="announcement-bar__item announcement-bar__item--center">
+        <span>Fresh Baked dari Dapur Veloura</span>
+      </span>
+      <a class="announcement-bar__link" href="https://wa.me/6283172966402" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/>
+        </svg>
+        <span>Order WA: 0831-7296-6402</span>
+      </a>
     </div>
   </div>
 
@@ -31,25 +45,25 @@
 
       <nav aria-label="Navigasi utama">
         <ul class="navbar__links">
-          <li><a class="navbar__link" href="#beranda">Beranda</a></li>
-          <li><a class="navbar__link" href="#tentang">Tentang</a></li>
+          <li><a class="navbar__link is-active" href="#beranda">Beranda</a></li>
+          <li><a class="navbar__link" href="#katalog">Katalog</a></li>
           <li><a class="navbar__link" href="#kategori">Kategori</a></li>
           <li><a class="navbar__link" href="#promo">Promo</a></li>
-          <li><a class="navbar__link" href="#katalog">Katalog</a></li>
+          <li><a class="navbar__link" href="#tentang">Tentang</a></li>
           <li><a class="navbar__link" href="#kontak">Kontak</a></li>
         </ul>
       </nav>
 
       <div class="navbar__actions">
-        <button type="button" class="icon-btn icon-btn--plain" id="nav-search-btn" aria-label="Cari kue di katalog">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <button type="button" class="icon-btn" id="nav-search-btn" aria-label="Cari kue di katalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/>
             <path d="M20 20l-4-4"/>
           </svg>
         </button>
 
         <button type="button" class="icon-btn" id="open-cart-btn" aria-label="Buka keranjang belanja" aria-controls="cart-drawer-backdrop" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 5h2l2.2 10.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L20.5 8H6.2"/>
             <circle cx="9.5" cy="19.5" r="1.4"/>
             <circle cx="17.5" cy="19.5" r="1.4"/>
@@ -58,7 +72,7 @@
         </button>
 
         <button type="button" class="icon-btn navbar__menu-btn" id="open-menu-btn" aria-label="Buka menu navigasi" aria-controls="mobile-nav-backdrop" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16"/>
             <path d="M4 12h16"/>
             <path d="M4 17h16"/>
@@ -75,119 +89,181 @@
       <div class="container hero__grid">
         <div class="hero__content">
           <h1 class="hero__title">
-            Kue Stroberi dan Cokelat Segar dari <span class="hero__title-accent">Dapur Veloura</span>
+            Kue Segar.<br>
+            Rasa Hangat.<br>
+            <span class="hero__title-accent">Momen Manis.</span>
           </h1>
           <p class="hero__lead">
-            Pilih whole cake, slice cake, cupcakes, dessert box, atau pastry harian. Atur keranjang Anda, lalu kirim pesan ke WhatsApp kami.
+            Whole cake, slice cake, cupcakes, dan dessert box buatan dapur Veloura Cake. Atur keranjang Anda, lalu kirim pesanan ke WhatsApp kami.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#katalog">Lihat Katalog</a>
-            <a class="btn btn--secondary" href="#custom-order">Konsultasi Custom</a>
+            <a class="btn btn--primary" href="#katalog">
+              <span>Belanja Sekarang</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a class="btn btn--secondary" href="#custom-order">Pesan Custom</a>
           </div>
-          <p class="hero__note">Harga, nomor WhatsApp, dan jam layanan memakai data demo tugas.</p>
+
+          <ul class="hero-trust" aria-label="Keunggulan layanan">
+            <li class="hero-trust__item">
+              <span class="hero-trust__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+              <span>
+                <strong class="hero-trust__title">Segar Harian</strong>
+                <span class="hero-trust__sub">Panggang per pesanan</span>
+              </span>
+            </li>
+            <li class="hero-trust__item">
+              <span class="hero-trust__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+              </span>
+              <span>
+                <strong class="hero-trust__title">Gratis Ucapan</strong>
+                <span class="hero-trust__sub">Request tulisan kue</span>
+              </span>
+            </li>
+            <li class="hero-trust__item">
+              <span class="hero-trust__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/>
+                </svg>
+              </span>
+              <span>
+                <strong class="hero-trust__title">Order via WA</strong>
+                <span class="hero-trust__sub">Konfirmasi cepat</span>
+              </span>
+            </li>
+          </ul>
         </div>
 
-        <div class="hero__media">
-          <img
-            class="hero__img"
-            src="assets/images/hero-cake.jpg"
-            width="1152"
-            height="864"
-            fetchpriority="high"
-            alt="Kue stroberi lapis krim vanila khas Veloura Cake"
-          >
+        <div class="hero__visual">
+          <div class="hero__media">
+            <img
+              class="hero__img"
+              src="assets/images/hero-cake.jpg"
+              width="1152"
+              height="864"
+              fetchpriority="high"
+              alt="Kue stroberi lapis krim vanila khas Veloura Cake"
+            >
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <span>Fresh Baked</span>
+            <span class="hero-stamp__accent">Veloura</span>
+            <span>H-1 Ready</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Profil Dapur (#tentang) -->
-    <section id="tentang" class="section section--soft">
-      <div class="container about-grid">
-        <div class="about-media">
-          <img
-            class="about-media__img"
-            src="assets/images/about-kitchen.jpg"
-            width="1152"
-            height="864"
-            loading="lazy"
-            alt="Meja kerja dapur Veloura Cake dengan kue krim dan stroberi segar"
-          >
-        </div>
+    <!-- 2. 3-Column Dark Story Panel (#tentang) -->
+    <section id="tentang" class="band" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="story-panel surface-dark">
+          <div class="story-panel__media">
+            <img
+              class="story-panel__img"
+              src="assets/images/about-kitchen.jpg"
+              width="1152"
+              height="864"
+              loading="lazy"
+              alt="Meja kerja dapur Veloura Cake dengan kue krim dan stroberi segar"
+            >
+          </div>
 
-        <div class="about-content">
-          <h2 class="about-content__title">Dari Dapur Veloura ke Meja Anda</h2>
-          <p class="about-content__lead">
-            Kami memanggang kue dalam batch kecil dengan krim vanila ringan, stroberi segar, dan cokelat pekat. Anda membahas tulisan ucapan dan jam ambil bersama kami lewat WhatsApp.
-          </p>
-          <ul class="service-list" id="service-list"></ul>
+          <div class="story-panel__body">
+            <span class="story-panel__eyebrow">Tentang Veloura Cake</span>
+            <h2 class="story-panel__title" id="story-heading">Dari Dapur Kami ke Meja Anda</h2>
+            <p class="story-panel__desc">
+              Kami memanggang batch kecil setiap hari dengan krim vanila ringan, stroberi segar, dan cokelat pekat. Bahas tulisan ucapan dan jam ambil lewat chat WhatsApp.
+            </p>
+            <a class="btn btn--pink btn--sm" href="#custom-order">Konsultasi Custom</a>
+          </div>
+
+          <ul class="story-stats" id="service-list" aria-label="Ringkasan dapur Veloura"></ul>
         </div>
       </div>
     </section>
 
-    <!-- 3. Kategori (#kategori) -->
-    <section id="kategori" class="section">
+    <!-- 3. Belanja per Kategori (#kategori) -->
+    <section id="kategori" class="band--section" aria-labelledby="kategori-heading">
       <div class="container">
         <div class="section-header">
-          <div>
-            <h2 class="section-header__title">Belanja per Kategori</h2>
-            <p class="section-header__subtitle">Klik satu kategori untuk menyaring katalog di bawah.</p>
-          </div>
-          <a class="section-header__link" href="#katalog">Lihat semua kue</a>
+          <h2 class="section-header__title" id="kategori-heading">Belanja per Kategori</h2>
+          <a class="section-header__link" href="#katalog">
+            <span>Lihat Semua</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </a>
         </div>
         <div class="category-grid" id="category-grid"></div>
       </div>
     </section>
 
-    <!-- 4. Promo Banner (#promo) -->
-    <section id="promo" aria-labelledby="promo-heading">
-      <div class="scallop-top" aria-hidden="true"></div>
-      <div class="surface-dark section--tight">
-        <div class="container promo-banner__grid" id="promo-banner">
-          <div class="promo-banner__content">
-            <span class="promo-banner__eyebrow" id="promo-eyebrow">Paket Hampers Demo</span>
-            <h2 class="promo-banner__title" id="promo-heading">Paket Hampers Kue Mini &amp; Cupcakes</h2>
-            <p class="promo-banner__desc" id="promo-desc">
-              Bingkisan berisi kue stroberi mini, cupcakes buttercream, dan kotak pita. Kami konfirmasi isi dan harga lewat WhatsApp (data demo tugas).
+    <!-- 4. Promo Showcase Banner (#promo) -->
+    <section id="promo" class="band" aria-labelledby="promo-heading">
+      <div class="container">
+        <div class="promo-card surface-dark">
+          <div class="promo-card__content">
+            <span class="promo-card__eyebrow" id="promo-eyebrow">Paket Hampers Spesial</span>
+            <h2 class="promo-card__title" id="promo-heading">Paket Hampers Kue Mini &amp; Cupcakes</h2>
+            <p class="promo-card__desc" id="promo-desc">
+              Bingkisan berisi kue stroberi mini, cupcakes buttercream, dan kotak pita untuk hadiah spesial.
             </p>
-            <a class="btn btn--promo" id="promo-wa-link" href="#kontak" target="_blank" rel="noopener noreferrer">
-              Klaim Paket via WA
+            <a class="btn btn--promo" id="promo-wa-link" href="https://wa.me/6283172966402" target="_blank" rel="noopener noreferrer">
+              <span>Pesan Paket via WA</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="M13 6l6 6-6 6"/>
+              </svg>
             </a>
           </div>
-          <div class="promo-banner__media">
+          <div class="promo-card__media">
             <img
-              class="promo-banner__img"
+              class="promo-card__img"
               src="assets/images/promo-hampers.jpg"
               width="1344"
               height="756"
               loading="lazy"
               alt="Paket hampers kue mini dan cupcakes Veloura Cake dengan pita merah muda"
             >
+            <div class="promo-seal" aria-hidden="true">
+              <span>Kualitas<br>Terbaik</span>
+              <span>Siap Hadiah</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Kenapa Veloura (Editorial 2-column) -->
-    <section class="section" aria-labelledby="why-heading">
-      <div class="container why-grid">
-        <div class="why-intro">
-          <h2 class="why-intro__title" id="why-heading">Kenapa Veloura Cake</h2>
-          <p class="why-intro__desc">
-            Kami menjaga keseimbangan rasa manis, kemasan kotak yang rapi, dan alur pesan lewat chat WhatsApp.
-          </p>
-        </div>
-        <ol class="why-list" id="why-list"></ol>
-      </div>
-    </section>
-
-    <!-- 6. Katalog Produk (#katalog) -->
-    <section id="katalog" class="section--catalog" aria-labelledby="catalog-heading">
+    <!-- 5. Kenapa Pilih Kami (4-Column Compact Icon Strip) -->
+    <section class="band--section" aria-labelledby="why-heading">
       <div class="container">
         <div class="section-header">
-          <div>
-            <h2 class="section-header__title" id="catalog-heading">Katalog Pilihan</h2>
-            <p class="section-header__subtitle">Klik foto atau nama kue untuk menulis catatan ucapan dan melihat ukuran porsi.</p>
-          </div>
+          <h2 class="section-header__title" id="why-heading">Kenapa Pilih Kami?</h2>
+        </div>
+        <ul class="why-strip" id="why-list"></ul>
+      </div>
+    </section>
+
+    <!-- 6. Pilihan Terbaik Untukmu (#katalog) -->
+    <section id="katalog" class="band--section" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-header__title" id="catalog-heading">Pilihan Terbaik Untukmu</h2>
+          <p class="catalog-count" id="catalog-count" aria-live="polite" style="margin-left:0; padding-bottom:4px;">Menampilkan 0 kue</p>
         </div>
 
         <div class="catalog-toolbar" id="catalog-toolbar">
@@ -227,8 +303,6 @@
                 <option value="desc">Termahal ke Termurah</option>
               </select>
             </div>
-
-            <p class="catalog-count" id="catalog-count" aria-live="polite">Menampilkan 0 kue</p>
           </div>
         </div>
 
@@ -236,59 +310,68 @@
       </div>
     </section>
 
-    <!-- 7. Form Konsultasi Custom Cake (#custom-order) -->
-    <section id="custom-order" class="section section--soft" aria-labelledby="custom-order-heading">
+    <!-- 7. Compact Horizontal Custom Cake Banner (#custom-order) -->
+    <section id="custom-order" class="band" aria-labelledby="custom-order-heading">
       <div class="container">
-        <div class="section-header section-header--center">
-          <h2 class="section-header__title" id="custom-order-heading">Konsultasi Custom Cake via WhatsApp</h2>
-          <p class="section-header__subtitle">
-            Tulis jenis acara dan tanggal rencana. Kami menyusun pesan WhatsApp siap kirim dari data di bawah.
-          </p>
-        </div>
-
-        <div class="custom-order-card">
-          <form class="custom-order-form" id="custom-order-form" novalidate>
-            <div class="custom-order-form__row">
-              <div class="field-group">
-                <label class="field-label" for="co-name">Nama pemesan</label>
-                <input class="field-input" id="co-name" name="name" type="text" placeholder="Nama lengkap Anda" autocomplete="name" required>
-                <span class="field-error" id="err-co-name" role="alert" hidden></span>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="co-type">Jenis acara atau kue</label>
-                <select class="field-select" id="co-type" name="eventType" required></select>
-                <span class="field-error" id="err-co-type" role="alert" hidden></span>
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="co-date">Tanggal rencana (minimal H-1)</label>
-              <input class="field-input" id="co-date" name="eventDate" type="date" aria-describedby="hint-co-date" required>
-              <span class="field-hint" id="hint-co-date">Pilih tanggal minimal besok agar kue dapat disiapkan segar.</span>
-              <span class="field-error" id="err-co-date" role="alert" hidden></span>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="co-note">Catatan singkat (opsional)</label>
-              <textarea class="field-textarea" id="co-note" name="note" maxlength="250" aria-describedby="hint-co-note" placeholder="Contoh: dominan pink lembut, tulisan ucapan di atas kue"></textarea>
-              <span class="field-hint" id="hint-co-note">Maksimal 250 karakter.</span>
-              <span class="field-error" id="err-co-note" role="alert" hidden></span>
-            </div>
-
+        <div class="custom-bar surface-dark">
+          <div class="custom-bar__intro">
+            <span class="custom-bar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/>
+              </svg>
+            </span>
             <div>
-              <button type="submit" class="btn btn--whatsapp btn--full">
-                Kirim Konsultasi via WhatsApp
-              </button>
+              <h2 class="custom-bar__title" id="custom-order-heading">Pesan Custom Cake?</h2>
+              <p class="custom-bar__desc">
+                Isi nama, jenis kue, dan tanggal H-1. Pesan langsung siap dikirim ke WhatsApp kami.
+              </p>
             </div>
-          </form>
+          </div>
 
-          <div class="form-result" id="custom-order-result" role="status" aria-live="polite" hidden>
-            <p class="form-result__title">Pesan konsultasi siap dikirim ke WhatsApp.</p>
-            <p class="field-hint">Jika jendela WhatsApp tidak terbuka otomatis, gunakan tombol di bawah atau salin teks pesan.</p>
-            <div class="form-result__actions">
-              <a class="btn btn--whatsapp btn--sm" id="custom-order-wa-link" href="#custom-order" target="_blank" rel="noopener noreferrer">Buka WhatsApp</a>
-              <button type="button" class="btn btn--secondary btn--sm" id="custom-order-copy-btn">Salin Pesan</button>
+          <div>
+            <form class="custom-order-form" id="custom-order-form" novalidate>
+              <div class="custom-order-form__row">
+                <div class="field-group">
+                  <label class="field-label" for="co-name">Nama pemesan</label>
+                  <input class="field-input" id="co-name" name="name" type="text" placeholder="Nama lengkap Anda" autocomplete="name" required>
+                  <span class="field-error" id="err-co-name" role="alert" hidden></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="co-type">Jenis acara atau kue</label>
+                  <select class="field-select" id="co-type" name="eventType" required></select>
+                  <span class="field-error" id="err-co-type" role="alert" hidden></span>
+                </div>
+              </div>
+
+              <div class="custom-order-form__row">
+                <div class="field-group">
+                  <label class="field-label" for="co-date">Tanggal rencana (H-1)</label>
+                  <input class="field-input" id="co-date" name="eventDate" type="date" aria-describedby="hint-co-date" required>
+                  <span class="field-hint" id="hint-co-date">Pilih tanggal minimal besok.</span>
+                  <span class="field-error" id="err-co-date" role="alert" hidden></span>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="co-note">Catatan singkat (opsional)</label>
+                  <input class="field-input" id="co-note" name="note" type="text" maxlength="250" aria-describedby="hint-co-note" placeholder="Tema warna / tulisan kue">
+                  <span class="field-hint" id="hint-co-note">Maksimal 250 karakter.</span>
+                  <span class="field-error" id="err-co-note" role="alert" hidden></span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--promo btn--full">
+                Kirim Konsultasi ke WhatsApp
+              </button>
+            </form>
+
+            <div class="form-result" id="custom-order-result" role="status" aria-live="polite" hidden>
+              <p class="form-result__title">Pesan konsultasi siap dikirim ke WhatsApp.</p>
+              <p class="field-hint">Jika jendela WhatsApp tidak terbuka otomatis, klik tombol di bawah atau salin pesan.</p>
+              <div class="form-result__actions">
+                <a class="btn btn--whatsapp btn--sm" id="custom-order-wa-link" href="#custom-order" target="_blank" rel="noopener noreferrer">Buka WhatsApp</a>
+                <button type="button" class="btn btn--secondary btn--sm" id="custom-order-copy-btn">Salin Pesan</button>
+              </div>
             </div>
           </div>
         </div>
@@ -296,14 +379,16 @@
     </section>
   </main>
 
-  <!-- 8. Footer (#kontak) -->
-  <div class="scallop-top scallop-top--soft" aria-hidden="true"></div>
-  <footer id="kontak" class="surface-dark site-footer">
+  <!-- 8. Grounded Compact Footer (#kontak) -->
+  <footer id="kontak" class="site-footer surface-dark">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="footer-logo-badge" href="#beranda" aria-label="Kembali ke atas Veloura Cake">
-            <img src="assets/logo-veloura-cake.jpg" width="1280" height="853" loading="lazy" alt="Veloura Cake">
+          <a class="footer-logo-row" href="#beranda" aria-label="Kembali ke atas Veloura Cake">
+            <span class="footer-logo-badge">
+              <img src="assets/logo-veloura-cake.jpg" width="1280" height="853" loading="lazy" alt="Veloura Cake">
+            </span>
+            <span class="footer-logo-wordmark">Veloura Cake</span>
           </a>
           <p class="footer-brand__desc" id="footer-demo-notice">
             Nomor WhatsApp, harga, dan jadwal layanan merupakan data demo untuk keperluan tugas.
@@ -311,19 +396,29 @@
         </div>
 
         <div>
-          <h2 class="footer-col__title">Navigasi</h2>
+          <h2 class="footer-col__title">Menu Cepat</h2>
           <ul class="footer-links">
             <li><a class="footer-link" href="#beranda">Beranda</a></li>
-            <li><a class="footer-link" href="#tentang">Tentang Dapur</a></li>
-            <li><a class="footer-link" href="#kategori">Kategori Kue</a></li>
-            <li><a class="footer-link" href="#promo">Paket Hampers</a></li>
             <li><a class="footer-link" href="#katalog">Katalog Produk</a></li>
+            <li><a class="footer-link" href="#promo">Paket Hampers</a></li>
+            <li><a class="footer-link" href="#tentang">Tentang Dapur</a></li>
             <li><a class="footer-link" href="#custom-order">Custom Cake</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="footer-col__title">Info Demo</h2>
+          <h2 class="footer-col__title">Kategori Kue</h2>
+          <ul class="footer-links">
+            <li><a class="footer-link" href="#kategori">Whole Cake</a></li>
+            <li><a class="footer-link" href="#kategori">Slice Cake</a></li>
+            <li><a class="footer-link" href="#kategori">Cupcakes</a></li>
+            <li><a class="footer-link" href="#kategori">Dessert Box</a></li>
+            <li><a class="footer-link" href="#kategori">Pastry &amp; Cookies</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">Kontak &amp; Layanan</h2>
           <ul class="footer-info-list">
             <li id="footer-hours">Selasa - Minggu, 09.00 - 18.00 WIB</li>
             <li id="footer-location">Area Dapur Demo, Bandung</li>
@@ -334,8 +429,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>2026 Veloura Cake (Proyek Tugas E-Commerce).</span>
-        <span>Transaksi demo diarahkan langsung ke WhatsApp.</span>
+        <span>2026 Veloura Cake.</span>
+        <a class="announcement-bar__link" href="https://wa.me/6283172966402" target="_blank" rel="noopener noreferrer">Order via WhatsApp</a>
       </div>
     </div>
   </footer>
@@ -345,7 +440,7 @@
     <div class="mobile-drawer">
       <div class="mobile-drawer__head">
         <h2 id="mobile-nav-title" style="font-size:1.25rem;">Menu Navigasi</h2>
-        <button type="button" class="icon-btn" id="close-menu-btn" aria-label="Tutup menu navigasi">
+        <button type="button" class="icon-btn icon-btn--bordered" id="close-menu-btn" aria-label="Tutup menu navigasi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M6 6l12 12"/>
             <path d="M18 6l-12 12"/>
@@ -355,10 +450,10 @@
       <nav aria-label="Navigasi mobile">
         <ul class="mobile-drawer__links">
           <li><a class="mobile-drawer__link" href="#beranda">Beranda</a></li>
-          <li><a class="mobile-drawer__link" href="#tentang">Tentang</a></li>
+          <li><a class="mobile-drawer__link" href="#katalog">Katalog</a></li>
           <li><a class="mobile-drawer__link" href="#kategori">Kategori</a></li>
           <li><a class="mobile-drawer__link" href="#promo">Promo</a></li>
-          <li><a class="mobile-drawer__link" href="#katalog">Katalog</a></li>
+          <li><a class="mobile-drawer__link" href="#tentang">Tentang</a></li>
           <li><a class="mobile-drawer__link" href="#custom-order">Custom Cake</a></li>
           <li><a class="mobile-drawer__link" href="#kontak">Kontak</a></li>
         </ul>
@@ -371,7 +466,7 @@
     <div class="cart-drawer">
       <div class="cart-drawer__header">
         <h2 id="cart-drawer-title" style="font-size:1.35rem;">Keranjang Belanja</h2>
-        <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Tutup keranjang belanja">
+        <button type="button" class="icon-btn icon-btn--bordered" id="close-cart-btn" aria-label="Tutup keranjang belanja">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M6 6l12 12"/>
             <path d="M18 6l-12 12"/>
@@ -401,7 +496,7 @@
     <div class="product-modal">
       <div class="product-modal__head">
         <h2 id="product-modal-title" style="font-size:1.35rem;">Detail Produk</h2>
-        <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Tutup detail produk">
+        <button type="button" class="icon-btn icon-btn--bordered" id="close-modal-btn" aria-label="Tutup detail produk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M6 6l12 12"/>
             <path d="M18 6l-12 12"/>

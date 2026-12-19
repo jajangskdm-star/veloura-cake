@@ -16,7 +16,7 @@ Dokumen ini menjadi sumber kebenaran sistem desain (warna, tipografi, spacing, r
   - `ENERGY 2 (Balanced)`: hangat, menggugah selera, dan fokus pada foto kue, tanpa efek neon atau animasi ramai.
   - `RHYTHM 2 (Consistent with purposeful breaks)`: grid katalog tertata rapi, diselingi dua blok kontras cokelat espresso (`#3D1E12`) pada banner promo hampers dan footer serta satu blok buttercream (`#F9EFE5`) pada cerita dapur.
   - `MOTION 1 (Hover & crisp UI transitions only)`: hanya transisi hover halus dan geser drawer/modal yang tegas; berhenti total saat `prefers-reduced-motion: reduce`.
-- **Identity Motif**: Lengkungan **scalloped pastry edge** (turunan langsung dari bingkai bergelombang pink pada logo Veloura Cake) sebagai pemisah tepi atas blok cokelat tua (Promo Banner dan Footer), dipadukan tipografi serif organik `Fraunces` dan aksen merah stroberi `#B8292F`.
+- **Identity Motif**: Kartu putih bersih mengambang halus di atas kanvas biscuit-cream hangat (`#F6EDE2`), diselingi panel cokelat tua (`#3B1D12`) berbingkai membulat serta stempel lingkaran editorial pada Hero dan Banner Promo. Tanpa tepi gelombang SVG.
 
 ---
 
@@ -28,11 +28,11 @@ Palet dibatasi pada **2 warna inti brand** (Cocoa Brown dan Strawberry Icing Pin
 
 | Token CSS | Nama | Hex | Peran | Rasio Kontras Terverifikasi |
 | :--- | :--- | :--- | :--- | :--- |
-| `--color-bg-canvas` | Warm Vanilla Cream | `#FFFBF4` | Latar utama halaman (menyatu dengan logo) | Basis kanvas terang |
-| `--color-bg-surface` | Milk White | `#FFFFFF` | Kartu produk, kartu kategori, modal, drawer | Basis permukaan kartu |
-| `--color-bg-soft` | Buttercream | `#F9EFE5` | Strip cerita dapur, latar input, chip non-aktif | Basis permukaan sekunder |
-| `--color-border-subtle` | Warm Biscuit | `#E6D5C6` | Divider dan garis pemisah dekoratif | Dekoratif (bukan batas kontrol) |
-| `--color-border-control` | Toasted Almond | `#8E6D56` | Border input, tombol outline, kontrol form | 4.55:1 di `#FFFBF4`, 4.70:1 di `#FFFFFF` (lulus >= 3:1 UI & >= 4.5:1) |
+| `--color-bg-canvas` | Warm Biscuit Cream | `#F6EDE2` | Latar utama halaman agar kartu putih menonjol jelas | Basis kanvas hangat |
+| `--color-bg-hero` | Sunlit Cream | `#FBF5EE` | Latar hero & navbar (menyatu dengan logo `#FCF8ED`) | Basis area atas |
+| `--color-bg-surface` | Pure White | `#FFFFFF` | Kartu produk, kartu kategori, modal, drawer | Basis permukaan kartu |
+| `--color-bg-tint` | Mocha Cream | `#EFE1D1` | Strip keunggulan 4 kolom dan hover kontrol | Basis permukaan sekunder |
+| `--color-border-control` | Toasted Almond | `#85634D` | Border input, tombol outline, kontrol form | 4.66:1 di `#F6EDE2`, 5.40:1 di `#FFFFFF` |
 
 ### 2.2 Warna Inti Brand 1: Cocoa Brown (dari teks & garis logo)
 
@@ -71,8 +71,8 @@ Palet dibatasi pada **2 warna inti brand** (Cocoa Brown dan Strawberry Icing Pin
 
 | Peran | Font Family | Fallback | Weight | Alasan Pemilihan |
 | :--- | :--- | :--- | :--- | :--- |
-| Display & Heading | `Fraunces` (Google Fonts) | `Georgia, serif` | 600, 700 | Serif organik dengan kurva lembut yang selaras dengan karakter artisanal logo Veloura Cake dan tetap terbaca jelas di mobile. |
-| Body, UI & Harga | `Plus Jakarta Sans` (Google Fonts) | `system-ui, -apple-system, sans-serif` | 400, 500, 600, 700 | Sans humanis yang sangat nyaman dibaca dalam Bahasa Indonesia tanpa jatuh ke default AI (Inter/Geist/Space Grotesk). |
+| Display & Heading | `Playfair Display` (Google Fonts) | `Georgia, serif` | 600, 700, 600 italic | Serif klasik toko kue yang elegan dan kontras jelas terhadap tipografi sans UI. |
+| Body, UI & Harga | `DM Sans` (Google Fonts) | `system-ui, -apple-system, sans-serif` | 400, 500, 600, 700 | Sans geometris-humanis ringkas dengan angka harga `tabular-nums` yang bersih. |
 
 Aturan angka dan keterbacaan:
 - Semua harga Rupiah (`Rp 245.000`), kuantitas stepper, dan total keranjang wajib memakai `font-variant-numeric: tabular-nums`.

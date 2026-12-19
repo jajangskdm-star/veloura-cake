@@ -230,14 +230,17 @@ function heartSvg(filled) {
   return `<svg viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7-4.5-9-9C1.6 8.3 3.4 5 6.8 5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.4 0 5.2 3.3 3.8 6.5-2 4.5-9 9-9 9z"/></svg>`;
 }
 
-function serviceIconSvg(index) {
+function whyIconSvg(index) {
   if (index === 0) {
-    return `<svg class="service-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+    return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.5 0 7.5-3.2 7.5-7.5C19.5 8 12 3 12 3S4.5 8 4.5 13.5C4.5 17.8 7.5 21 12 21z"/></svg>`;
   }
   if (index === 1) {
-    return `<svg class="service-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>`;
+    return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>`;
   }
-  return `<svg class="service-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z"/></svg>`;
+  if (index === 2) {
+    return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4-8-4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/></svg>`;
 }
 
 function formatReadablePhone(digits) {
@@ -248,14 +251,26 @@ function formatReadablePhone(digits) {
   return `${digits}`;
 }
 
+function formatReadableDate(isoDate) {
+  const parts = String(isoDate || "").split("-").map(Number);
+  if (parts.length !== 3) return isoDate;
+  const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(dateObj);
+}
+
 function renderStaticSections() {
+  const storyFigures = ["H-1", "8", "5"];
   els.serviceList.innerHTML = SERVICE_POINTS.map(
     (point, idx) => `
-      <li class="service-item">
-        ${serviceIconSvg(idx)}
+      <li class="story-stat">
+        <span class="story-stat__figure" aria-hidden="true">${storyFigures[idx] || "•"}</span>
         <div>
-          <h3 class="service-item__title">${escapeHtml(point.title)}</h3>
-          <p class="service-item__desc">${escapeHtml(point.description)}</p>
+          <strong class="story-stat__title">${escapeHtml(point.title)}</strong>
+          <span class="story-stat__desc">${escapeHtml(point.description)}</span>
         </div>
       </li>
     `
@@ -270,12 +285,12 @@ function renderStaticSections() {
   );
 
   els.whyList.innerHTML = WHY_ITEMS.map(
-    (item) => `
-      <li class="why-row">
-        <span class="why-row__num">${escapeHtml(item.number)}</span>
+    (item, idx) => `
+      <li class="why-tile">
+        <span class="why-tile__icon" aria-hidden="true">${whyIconSvg(idx)}</span>
         <div>
-          <h3 class="why-row__title">${escapeHtml(item.title)}</h3>
-          <p class="why-row__desc">${escapeHtml(item.description)}</p>
+          <h3 class="why-tile__title">${escapeHtml(item.title)}</h3>
+          <p class="why-tile__desc">${escapeHtml(item.description)}</p>
         </div>
       </li>
     `
@@ -287,7 +302,7 @@ function renderStaticSections() {
 
   const minDate = getMinOrderDateString();
   els.coDate.min = minDate;
-  els.coHintDate.textContent = `Pilih tanggal paling cepat ${minDate} (minimal H-1).`;
+  els.coHintDate.textContent = `Minimal pemesanan ${formatReadableDate(minDate)}.`;
 
   els.footerDemoNotice.textContent = WA_CONFIG.demoNotice;
   els.footerHours.textContent = WA_CONFIG.operatingHours;
@@ -417,12 +432,13 @@ function renderProducts() {
             </button>
           </div>
           <div class="product-card__body">
-            <span class="product-card__tag">${escapeHtml(product.categoryLabel)}</span>
             <button type="button" class="product-card__title-btn" data-open-product="${escapeHtml(product.id)}">${escapeHtml(product.name)}</button>
-            <span class="product-card__unit">${escapeHtml(product.unit)}</span>
-            <div class="product-card__footer">
+            <div class="product-card__price-row">
               <span class="product-card__price">${formatRupiah(product.price)}</span>
-              <button type="button" class="btn btn--primary btn--sm" data-quick-add="${escapeHtml(product.id)}">Tambah</button>
+              <span class="product-card__unit">/ ${escapeHtml(product.unit)}</span>
+            </div>
+            <div class="product-card__action">
+              <button type="button" class="btn btn--cocoa btn--sm btn--full" data-quick-add="${escapeHtml(product.id)}">Tambah ke Keranjang</button>
             </div>
           </div>
         </article>

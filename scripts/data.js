@@ -158,10 +158,10 @@ export const PRODUCTS = [
 ];
 
 export const PROMO_PACKAGE = {
-  label: "Paket Hampers Demo",
+  label: "Paket Hampers Spesial",
   title: "Paket Hampers Kue Mini & Cupcakes",
   description:
-    "Bingkisan berisi kue stroberi mini, cupcakes buttercream, dan kotak pita. Kami konfirmasi isi dan harga lewat WhatsApp (data demo tugas).",
+    "Bingkisan berisi kue stroberi mini, cupcakes buttercream, dan kotak pita untuk hadiah spesial. Isi dan harga kami konfirmasi lewat WhatsApp.",
   image: "assets/images/promo-hampers.jpg",
   width: 1344,
   height: 756,
@@ -178,39 +178,39 @@ export const CUSTOM_ORDER_OPTIONS = [
 
 export const SERVICE_POINTS = [
   {
-    title: "Panggang per Pesanan",
-    description: "Kami memanggang kue mendekati jadwal ambil agar krim dan sponge tetap segar.",
-  },
-  {
     title: "Pre-order H-1",
-    description: "Kirim pesanan minimal satu hari sebelum acara supaya rasa dan kemasan siap tepat waktu.",
+    description: "Siap tepat waktu sesuai jadwal",
   },
   {
-    title: "Catatan Ucapan via WA",
-    description: "Tulis ucapan kue, kartu kado, atau tema acara lewat chat WhatsApp kami.",
+    title: "Pilihan Menu",
+    description: "Panggang segar per pesanan",
+  },
+  {
+    title: "Kategori Kue",
+    description: "Whole, slice, cupcakes, box",
   },
 ];
 
 export const WHY_ITEMS = [
   {
     number: "01",
-    title: "Bahan Harian Segar",
-    description: "Kami memilih stroberi segar, krim vanila ringan, dan cokelat pekat untuk setiap lapis kue.",
+    title: "Bahan Segar",
+    description: "Stroberi dan krim harian",
   },
   {
     number: "02",
-    title: "Custom Sesuai Acara",
-    description: "Anda dapat meminta warna frosting dan teks ucapan untuk ulang tahun atau bingkisan.",
+    title: "Tanpa Pengawet",
+    description: "Batch kecil setiap hari",
   },
   {
     number: "03",
-    title: "Kemasan Rapat",
-    description: "Kami mengemas cake dan dessert box dalam kotak tertutup agar bentuk kue tetap utuh saat dibawa.",
+    title: "Custom Ucapan",
+    description: "Tulis pesan di atas kue",
   },
   {
     number: "04",
-    title: "Pesan Tanpa Akun",
-    description: "Pilih kue di keranjang, lalu kirim ringkasan pesanan ke WhatsApp kami.",
+    title: "Kemasan Rapi",
+    description: "Kotak aman dibawa pulang",
   },
 ];
 

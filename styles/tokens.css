@@ -1,51 +1,53 @@
-/* Veloura Cake Design System Tokens (Warm Cream) */
+/* Veloura Cake Design System Tokens (Warm Cream & Rich Cocoa Patisserie) */
 :root {
   /* Neutrals & Surfaces */
-  --color-bg-canvas: #FFFBF4;
+  --color-bg-canvas: #F6EDE2;
+  --color-bg-hero: #FBF5EE;
   --color-bg-surface: #FFFFFF;
-  --color-bg-soft: #F9EFE5;
+  --color-bg-tint: #EFE1D1;
+  --color-bg-soft: #EFE1D1;
   --color-logo-cream: #FCF8ED;
-  --color-border-subtle: #E6D5C6;
-  --color-border-control: #8E6D56;
+  --color-border-subtle: rgba(59, 29, 18, 0.12);
+  --color-border-control: #85634D;
 
-  /* Core Brand 1: Cocoa Brown */
-  --color-cocoa-900: #3D1E12;
-  --color-cocoa-800: #5A2D1B;
-  --color-cocoa-650: #6E4835;
-  --color-cocoa-600: #754F3B;
+  /* Core Brand 1: Veloura Cocoa */
+  --color-cocoa-950: #2A130B;
+  --color-cocoa-900: #3B1D12;
+  --color-cocoa-800: #52291A;
+  --color-cocoa-650: #66412F;
+  --color-cocoa-600: #66412F;
 
   /* Core Brand 2: Strawberry Icing Pink */
   --color-pink-100: #FDECEF;
   --color-pink-300: #F5A8B8;
 
-  /* Deliberate Primary Accent: Ripe Strawberry */
-  --color-berry-600: #B8292F;
-  --color-berry-700: #941E24;
-  --color-berry-800: #9E1F26;
-
-  /* Functional Accent: WhatsApp Leaf Green */
-  --color-wa-700: #246B3C;
-  --color-wa-800: #1B522E;
+  /* Accents: Ripe Berry, Warm Honey-Gold, WA Leaf Green */
+  --color-berry-600: #A82228;
+  --color-berry-700: #87191E;
+  --color-berry-800: #8F1B20;
+  --color-gold-400: #F3C969;
+  --color-gold-500: #E5B64C;
+  --color-wa-700: #216337;
+  --color-wa-800: #184C29;
 
   /* Overlay */
-  --color-backdrop: rgba(61, 30, 18, 0.48);
+  --color-backdrop: rgba(42, 19, 11, 0.56);
 
   /* Typography */
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --text-h1: clamp(2.15rem, 4.5vw, 3.6rem);
-  --text-h2: clamp(1.65rem, 3vw, 2.4rem);
-  --text-h3: clamp(1.18rem, 1.8vw, 1.45rem);
-  --text-body: 1rem;
+  --text-h1: clamp(2.45rem, 4.8vw, 3.85rem);
+  --text-h2: clamp(1.65rem, 2.8vw, 2.25rem);
+  --text-h3: clamp(1.1rem, 1.5vw, 1.3rem);
+  --text-body: 0.96875rem;
   --text-sm: 0.875rem;
   --text-xs: 0.8125rem;
 
   --leading-h1: 1.08;
-  --leading-h2: 1.16;
+  --leading-h2: 1.18;
   --leading-h3: 1.28;
-  --leading-body: 1.6;
-  --leading-sm: 1.5;
+  --leading-body: 1.58;
 
   /* Spacing Scale (4px base) */
   --space-1: 4px;
@@ -58,29 +60,30 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-22: 88px;
 
   /* Border Radius */
-  --radius-sm: 8px;
+  --radius-sm: 10px;
   --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-lg: 22px;
+  --radius-hero: 28px;
   --radius-pill: 9999px;
 
-  /* Elevation (Flat by default, max 2 warm shadows) */
-  --shadow-card: 0 10px 28px rgba(61, 30, 18, 0.08);
-  --shadow-drawer: 0 20px 50px rgba(61, 30, 18, 0.22);
+  /* Elevation (Neutral dark shadows for crisp card lift without colored glow) */
+  --shadow-card: 0 6px 22px rgba(20, 20, 20, 0.08);
+  --shadow-card-hover: 0 12px 30px rgba(20, 20, 20, 0.14);
+  --shadow-hero: 0 18px 44px rgba(20, 20, 20, 0.14);
+  --shadow-drawer: 0 20px 50px rgba(20, 20, 20, 0.24);
 
-  /* Motion (MOTION 1: crisp hover and panel transitions only) */
+  /* Motion */
   --transition-fast: 150ms ease;
   --transition-panel: 220ms ease;
 
   /* Layout */
   --container-max: 1200px;
   --container-pad: clamp(16px, 4vw, 32px);
-  --navbar-height: 68px;
+  --navbar-height: 70px;
 }
 
-/* Base Reset */
 *,
 *::before,
 *::after {
@@ -122,7 +125,7 @@ h4 {
   font-family: var(--font-display);
   color: var(--color-cocoa-900);
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -150,7 +153,7 @@ textarea {
   color: inherit;
 }
 
-/* Accessibility Base Layer (R-32, R-39) */
+/* Accessibility Base Layer */
 a[href],
 button:not(:disabled):not([aria-disabled="true"]),
 summary,
@@ -172,12 +175,12 @@ textarea:disabled,
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-cocoa-900);
+  outline: 2px solid var(--color-berry-600);
   outline-offset: 2px;
 }
 
 .surface-dark :focus-visible {
-  outline-color: var(--color-pink-300);
+  outline-color: var(--color-gold-400);
 }
 
 .sr-only {
@@ -200,7 +203,7 @@ textarea:disabled,
   padding: 12px 18px;
   border-radius: var(--radius-sm);
   background-color: var(--color-cocoa-900);
-  color: var(--color-bg-canvas);
+  color: var(--color-bg-surface);
   font-weight: 600;
   font-size: var(--text-sm);
   transform: translateY(-160%);
