@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Desain &amp; Komponen | Veloura Cake</title>
+  <meta name="description" content="Dokumentasi visual palet warna Warm Cream, tipografi, dan 12 komponen antarmuka untuk website e-commerce Veloura Cake.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <style>
+    .ds-section {
+      padding-block: clamp(32px, 5vw, 56px);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .ds-section__title {
+      font-size: var(--text-h2);
+      margin-bottom: var(--space-2);
+    }
+
+    .ds-section__lead {
+      color: var(--color-cocoa-600);
+      margin-bottom: var(--space-6);
+      max-width: 65ch;
+    }
+
+    .ds-subhead {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--color-cocoa-900);
+      margin: var(--space-6) 0 var(--space-3);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .swatch {
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-surface);
+      overflow: hidden;
+    }
+
+    .swatch__color {
+      height: 76px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .swatch__meta {
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: var(--text-xs);
+    }
+
+    .swatch__name {
+      font-weight: 700;
+      color: var(--color-cocoa-900);
+    }
+
+    .swatch__token {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--color-cocoa-600);
+    }
+
+    .swatch__ratio {
+      color: var(--color-cocoa-800);
+      margin-top: 2px;
+    }
+
+    .type-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding: var(--space-6);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-surface);
+    }
+
+    .specimen-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .specimen-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .specimen-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .ds-panel {
+      padding: var(--space-5);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-surface);
+    }
+
+    .ds-dark-band {
+      padding: var(--space-8) var(--space-5);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+    }
+
+    .ds-nav-links {
+      display: none;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    @media (min-width: 760px) {
+      .ds-nav-links {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="announcement-bar surface-dark">
+    <div class="container announcement-bar__inner">
+      <span>Showcase Sistem Desain Veloura Cake (Warm Cream Patisserie)</span>
+      <a class="announcement-bar__link" href="index.html">Buka Halaman Toko</a>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a class="navbar__brand" href="index.html">
+        <img class="navbar__logo" src="assets/logo-veloura-cake.jpg" width="1280" height="853" alt="Veloura Cake">
+        <span class="navbar__brand-name">Veloura Cake</span>
+      </a>
+      <nav aria-label="Navigasi sistem desain">
+        <ul class="ds-nav-links">
+          <li><a class="navbar__link" href="#palet">Palet</a></li>
+          <li><a class="navbar__link" href="#tipografi">Tipografi</a></li>
+          <li><a class="navbar__link" href="#komponen">Komponen</a></li>
+        </ul>
+      </nav>
+      <div class="navbar__actions">
+        <a class="btn btn--secondary btn--sm" href="index.html">Kembali ke Toko</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="ds-section">
+      <h1 style="font-size: var(--text-h1); line-height: var(--leading-h1); margin-bottom: var(--space-3);">
+        Sistem Desain Veloura Cake
+      </h1>
+      <p class="ds-section__lead">
+        Palet Warm Cream, tipografi Fraunces dan Plus Jakarta Sans, serta 12 spesimen komponen UI untuk storefront e-commerce berbasis WhatsApp (dial ENERGY 2 / RHYTHM 2 / MOTION 1).
+      </p>
+      <div class="specimen-row">
+        <span class="product-card__tag">WCAG AA Terverifikasi</span>
+        <span class="product-card__tag">Static HTML + Modular CSS</span>
+        <span class="product-card__tag">Zero Glassmorphism / Glow</span>
+      </div>
+    </section>
+
+    <section id="palet" class="ds-section">
+      <h2 class="ds-section__title">Palet Warna</h2>
+      <p class="ds-section__lead">Diturunkan langsung dari logo Veloura Cake: latar krem vanila, teks cokelat kakao, frosting pink stroberi, aksen merah stroberi, dan hijau daun khusus WhatsApp.</p>
+
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch__color" style="background:#FFFBF4"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Warm Vanilla Cream</span>
+            <span class="swatch__token">--color-bg-canvas</span>
+            <span class="swatch__ratio">#FFFBF4 (kanvas utama)</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#FFFFFF"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Milk White</span>
+            <span class="swatch__token">--color-bg-surface</span>
+            <span class="swatch__ratio">#FFFFFF (kartu &amp; modal)</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#F9EFE5"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Buttercream</span>
+            <span class="swatch__token">--color-bg-soft</span>
+            <span class="swatch__ratio">#F9EFE5 (strip sekunder)</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#8E6D56"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Toasted Almond</span>
+            <span class="swatch__token">--color-border-control</span>
+            <span class="swatch__ratio">#8E6D56 | 4.55:1 di krem</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#3D1E12"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Deep Espresso</span>
+            <span class="swatch__token">--color-cocoa-900</span>
+            <span class="swatch__ratio">#3D1E12 | 14.62:1 di krem</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#5A2D1B"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Veloura Cocoa</span>
+            <span class="swatch__token">--color-cocoa-800</span>
+            <span class="swatch__ratio">#5A2D1B | 11.15:1 di krem</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#754F3B"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Warm Mocha</span>
+            <span class="swatch__token">--color-cocoa-600</span>
+            <span class="swatch__ratio">#754F3B | 6.93:1 di krem</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#F5A8B8"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Strawberry Icing</span>
+            <span class="swatch__token">--color-pink-300</span>
+            <span class="swatch__ratio">#F5A8B8 | 8.02:1 dgn #3D1E12</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#FDECEF"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Soft Icing</span>
+            <span class="swatch__token">--color-pink-100</span>
+            <span class="swatch__ratio">#FDECEF | 6.88:1 dgn #9E1F26</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#B8292F"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Ripe Strawberry</span>
+            <span class="swatch__token">--color-berry-600</span>
+            <span class="swatch__ratio">#B8292F | 6.18:1 dgn putih</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#246B3C"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Leaf Green (WA)</span>
+            <span class="swatch__token">--color-wa-700</span>
+            <span class="swatch__ratio">#246B3C | 6.47:1 dgn putih</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:#1B522E"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Leaf Hover (WA)</span>
+            <span class="swatch__token">--color-wa-800</span>
+            <span class="swatch__ratio">#1B522E | 9.16:1 dgn putih</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tipografi" class="ds-section">
+      <h2 class="ds-section__title">Tipografi &amp; Skala Fluid</h2>
+      <p class="ds-section__lead">Heading menggunakan Fraunces (serif organik) dan antarmuka/harga menggunakan Plus Jakarta Sans dengan tabular-nums agar deret harga Rupiah sejajar rapi.</p>
+      <div class="type-stack">
+        <div>
+          <p class="field-hint">H1 Display (Fraunces 700, clamp 2.15rem - 3.6rem)</p>
+          <p style="font-family: var(--font-display); font-size: var(--text-h1); font-weight: 700; line-height: var(--leading-h1); color: var(--color-cocoa-900);">Kue Lembut untuk Setiap Momen</p>
+        </div>
+        <div>
+          <p class="field-hint">H2 Section (Fraunces 700, clamp 1.65rem - 2.4rem)</p>
+          <p style="font-family: var(--font-display); font-size: var(--text-h2); font-weight: 700; line-height: var(--leading-h2); color: var(--color-cocoa-900);">Pilihan Kue dari Dapur Kami</p>
+        </div>
+        <div>
+          <p class="field-hint">Body (Plus Jakarta Sans 400, 16px, line-height 1.6)</p>
+          <p>Sponge vanila lembut berlapis krim segar, drizzle stroberi, dan buah stroberi utuh yang dirangkai mendekati jadwal pengambilan.</p>
+        </div>
+        <div>
+          <p class="field-hint">Harga Rupiah (tabular-nums)</p>
+          <p class="tabular-nums" style="font-size: 1.35rem; font-weight: 700; color: var(--color-cocoa-900);">Rp 245.000 &nbsp; / &nbsp; Rp 381.000 &nbsp; / &nbsp; Rp 68.000</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="komponen" class="ds-section">
+      <h2 class="ds-section__title">Spesimen 12 Komponen UI</h2>
+      <p class="ds-section__lead">Mencakup seluruh varian tombol, kartu, toolbar, banner promo bermotif scalloped pastry edge, form validasi, keranjang, modal detail, serta state Loading, Empty, dan Error.</p>
+
+      <h3 class="ds-subhead">Button (5 Varian + Disabled)</h3>
+      <div class="ds-panel specimen-row">
+        <button type="button" class="btn btn--primary">Tambah ke Keranjang</button>
+        <button type="button" class="btn btn--secondary">Konsultasi Custom</button>
+        <button type="button" class="btn btn--whatsapp">Pesan via WhatsApp</button>
+        <button type="button" class="btn btn--ghost">Reset Filter</button>
+        <button type="button" class="btn btn--primary" disabled>Stok Habis (Disabled)</button>
+        <span class="surface-dark" style="padding:8px 12px; border-radius:12px;">
+          <button type="button" class="btn btn--promo">Klaim Paket via WA</button>
+        </span>
+      </div>
+
+      <h3 class="ds-subhead">CategoryCard (Default &amp; Aktif)</h3>
+      <div class="specimen-grid-2">
+        <button type="button" class="category-card" aria-pressed="false">
+          <div class="category-card__media">
+            <img class="category-card__img" src="assets/images/prod-strawberry-shortcake.jpg" width="1152" height="864" loading="lazy" alt="Whole Cake">
+          </div>
+          <div class="category-card__body">
+            <span class="category-card__title">Whole Cake</span>
+            <span class="category-card__count">2 pilihan kue</span>
+          </div>
+        </button>
+        <button type="button" class="category-card" aria-pressed="true">
+          <div class="category-card__media">
+            <img class="category-card__img" src="assets/images/prod-tiramisu-box.jpg" width="1152" height="864" loading="lazy" alt="Dessert Box">
+          </div>
+          <div class="category-card__body">
+            <span class="category-card__title">Dessert Box</span>
+            <span class="category-card__count">2 pilihan kue (aktif)</span>
+          </div>
+        </button>
+      </div>
+
+      <h3 class="ds-subhead">ProductCard (Default &amp; Favorit Aktif)</h3>
+      <div class="specimen-grid-2">
+        <article class="product-card">
+          <div class="product-card__media-wrap">
+            <button type="button" class="product-card__media-btn" aria-label="Lihat detail Strawberry Shortcake">
+              <img class="product-card__img" src="assets/images/prod-strawberry-shortcake.jpg" width="1152" height="864" loading="lazy" alt="Strawberry Shortcake ukuran 16 cm dengan stroberi segar">
+            </button>
+            <button type="button" class="fav-btn" aria-pressed="false" aria-label="Simpan Strawberry Shortcake ke favorit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7-4.5-9-9C1.6 8.3 3.4 5 6.8 5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.4 0 5.2 3.3 3.8 6.5-2 4.5-9 9-9 9z"/></svg>
+            </button>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">Whole Cake</span>
+            <button type="button" class="product-card__title-btn">Strawberry Shortcake</button>
+            <span class="product-card__unit">Diameter 16 cm</span>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 245.000</span>
+              <button type="button" class="btn btn--primary btn--sm">Tambah</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__media-wrap">
+            <button type="button" class="product-card__media-btn" aria-label="Lihat detail Red Velvet Slice">
+              <img class="product-card__img" src="assets/images/prod-red-velvet-slice.jpg" width="1152" height="864" loading="lazy" alt="Potongan Red Velvet Cake berlapis cream cheese">
+            </button>
+            <button type="button" class="fav-btn" aria-pressed="true" aria-label="Hapus Red Velvet Slice dari favorit">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5s-7-4.5-9-9C1.6 8.3 3.4 5 6.8 5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.4 0 5.2 3.3 3.8 6.5-2 4.5-9 9-9 9z"/></svg>
+            </button>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__tag">Slice Cake</span>
+            <button type="button" class="product-card__title-btn">Red Velvet Slice</button>
+            <span class="product-card__unit">1 potong</span>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 38.000</span>
+              <button type="button" class="btn btn--primary btn--sm">Tambah</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="ds-subhead">CatalogToolbar</h3>
+      <div class="ds-panel">
+        <div class="catalog-toolbar" style="margin-bottom:0;">
+          <div class="chip-row">
+            <button type="button" class="chip" aria-pressed="true">Semua</button>
+            <button type="button" class="chip" aria-pressed="false">Whole Cake</button>
+            <button type="button" class="chip" aria-pressed="false">Slice Cake</button>
+            <button type="button" class="chip" aria-pressed="false">Favorit (1)</button>
+          </div>
+          <div class="toolbar-controls">
+            <div class="field-group field-group--search">
+              <label class="field-label" for="ds-search">Cari kue</label>
+              <input class="field-input field-input--soft" id="ds-search" type="search" placeholder="Contoh: tiramisu, stroberi">
+            </div>
+            <div class="field-group field-group--sort">
+              <label class="field-label" for="ds-sort">Urutkan</label>
+              <select class="field-select" id="ds-sort">
+                <option>Rekomendasi</option>
+                <option>Harga Termurah</option>
+                <option>Harga Termahal</option>
+              </select>
+            </div>
+            <span class="catalog-count">Menampilkan 8 kue</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-subhead">PromoBanner + Scalloped Pastry Edge</h3>
+      <div>
+        <div class="scallop-top" aria-hidden="true"></div>
+        <div class="surface-dark ds-dark-band">
+          <div class="promo-banner__grid">
+            <div class="promo-banner__content">
+              <span class="promo-banner__eyebrow">Paket Hampers Demo</span>
+              <h3 class="promo-banner__title">Paket Hampers Kue Mini &amp; Cupcakes</h3>
+              <p class="promo-banner__desc">Isi dan harga dikonfirmasi langsung melalui WhatsApp (data demo tugas, tanpa diskon fiktif).</p>
+              <a class="btn btn--promo" href="index.html#promo">Lihat di Halaman Toko</a>
+            </div>
+            <div class="promo-banner__media">
+              <img class="promo-banner__img" src="assets/images/promo-hampers.jpg" width="1344" height="756" loading="lazy" alt="Paket hampers kue mini dan cupcakes Veloura Cake dengan pita merah muda">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-subhead">CustomOrderForm (Contoh Validasi Inline)</h3>
+      <div class="ds-panel">
+        <div class="custom-order-form__row">
+          <div class="field-group">
+            <label class="field-label" for="ds-name">Nama pemesan</label>
+            <input class="field-input" id="ds-name" type="text" placeholder="Nama lengkap Anda">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ds-date">Tanggal rencana (minimal H-1)</label>
+            <input class="field-input" id="ds-date" type="date" aria-invalid="true" value="2026-12-20">
+            <span class="field-error">! Pemesanan minimal H-1 dari hari ini.</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-subhead">CartDrawer, ProductDetailModal &amp; Stepper (Pratinjau Statis)</h3>
+      <div class="specimen-grid-2">
+        <div class="ds-panel">
+          <div class="cart-item" style="padding-bottom:var(--space-3);">
+            <img class="cart-item__img" src="assets/images/prod-tiramisu-box.jpg" width="1152" height="864" loading="lazy" alt="Classic Tiramisu Box">
+            <div class="cart-item__info">
+              <span class="cart-item__name">Classic Tiramisu Box</span>
+              <span class="cart-item__meta">Box 300 ml</span>
+              <div class="cart-item__controls">
+                <div class="stepper">
+                  <button type="button" class="stepper__btn" aria-label="Kurangi jumlah">-</button>
+                  <span class="stepper__val">2</span>
+                  <button type="button" class="stepper__btn" aria-label="Tambah jumlah">+</button>
+                </div>
+                <span class="cart-item__price">Rp 136.000</span>
+              </div>
+            </div>
+          </div>
+          <div class="cart-summary" style="margin-top:var(--space-3);">
+            <span>Estimasi Total</span>
+            <span class="cart-summary__total">Rp 136.000</span>
+          </div>
+        </div>
+
+        <div class="ds-panel" style="display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-4);">
+          <div>
+            <span class="product-card__tag">Footer Dark Logo Badge</span>
+            <div style="margin-top:var(--space-3); padding:var(--space-4); border-radius:var(--radius-md); background:var(--color-cocoa-900);">
+              <span class="footer-logo-badge">
+                <img src="assets/logo-veloura-cake.jpg" width="1280" height="853" loading="lazy" alt="Veloura Cake">
+              </span>
+            </div>
+          </div>
+          <div>
+            <p class="field-hint" style="margin-bottom:var(--space-2);">Toast Notification Specimen</p>
+            <div class="toast toast--inline" role="status">
+              <span>Strawberry Shortcake ditambahkan ke keranjang.</span>
+              <button type="button" class="toast__close" aria-label="Tutup notifikasi">Tutup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ds-subhead">StateFeedback (Loading, Empty, Error)</h3>
+      <div class="specimen-grid-3">
+        <div class="state-feedback" role="status">
+          <div class="state-feedback__skeleton-bar" aria-hidden="true"></div>
+          <div class="state-feedback__skeleton-bar state-feedback__skeleton-bar--short" aria-hidden="true"></div>
+          <h4 class="state-feedback__title">Memuat katalog kue...</h4>
+          <p class="state-feedback__desc">Menyiapkan daftar kue terbaru dari dapur Veloura Cake.</p>
+        </div>
+
+        <div class="state-feedback">
+          <h4 class="state-feedback__title">Kue tidak ditemukan</h4>
+          <p class="state-feedback__desc">Belum ada kue yang cocok dengan kata kunci atau filter aktif.</p>
+          <a class="btn btn--secondary btn--sm" href="index.html#katalog">Reset Filter</a>
+        </div>
+
+        <div class="state-feedback state-feedback--error" role="alert">
+          <h4 class="state-feedback__title">Gagal memuat katalog</h4>
+          <p class="state-feedback__desc">Data katalog tidak tersedia atau rusak. Muat ulang halaman untuk mencoba kembali.</p>
+          <a class="btn btn--primary btn--sm" href="design-system.html">Muat Ulang</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="scallop-top" aria-hidden="true"></div>
+  <footer class="surface-dark" style="padding-block: var(--space-8);">
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-4);">
+      <span class="footer-logo-badge">
+        <img src="assets/logo-veloura-cake.jpg" width="1280" height="853" loading="lazy" alt="Veloura Cake">
+      </span>
+      <p style="font-size:var(--text-sm); color:var(--color-bg-soft);">Dokumentasi sistem desain proyek tugas Veloura Cake.</p>
+      <a class="btn btn--promo btn--sm" href="index.html">Buka Halaman Utama</a>
+    </div>
+  </footer>
+</body>
+</html>
