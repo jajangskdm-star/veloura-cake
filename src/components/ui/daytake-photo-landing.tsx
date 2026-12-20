@@ -277,6 +277,7 @@ body { background: var(--outer); overflow-x: clip; }
 .veloura-logo-badge {
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 999px; background: transparent;
+  color: #3b1d12;
   transition: background-color .2s, padding .2s;
 }
 
@@ -633,8 +634,8 @@ body { background: var(--outer); overflow-x: clip; }
   .daytake-header-actions { gap: 2px; }
   .daytake-header .preview-icon-button,
   .veloura-cart-link { min-width: 40px; width: 40px; height: 40px; min-height: 40px; }
-  .daytake-hero { display: grid; align-items: start; grid-template-rows: auto 300px; min-height: 0; padding-bottom: 44px; }
-  .daytake-hero-content { grid-row: 1; padding: 34px 0 0; }
+  .daytake-hero { display: grid; align-items: start; grid-template-rows: auto auto auto; min-height: 0; padding-bottom: 16px; }
+  .daytake-hero-content { grid-row: 1; padding: 28px 0 18px; }
   .daytake-hero h1 { font-size: clamp(2.55rem, 10vw, 4rem); line-height: 1.05; }
   .daytake-hero p { font-size: .9rem; margin: 19px 0 24px; max-width: 33ch; }
   .daytake-primary { min-height: 46px; font-size: .8rem; }
@@ -642,14 +643,14 @@ body { background: var(--outer); overflow-x: clip; }
   .daytake-counter-icon { width: 34px; height: 34px; }
   .daytake-counter small { font-size: .68rem; }
   .daytake-counter strong { font-size: 1rem; }
-  .daytake-mosaic { grid-row: 2; position: relative; inset: auto; height: 350px; margin: -8px -14% 0 -8%; }
+  .daytake-mosaic { grid-row: 2; position: relative; inset: auto; height: 280px; margin: 8px -14% 0 -8%; }
   .daytake-mosaic-grid { height: 650px; width: 100%; }
   .daytake-mosaic-tile { aspect-ratio: .94; border-radius: 10px; }
   .daytake-mosaic {
     --mosaic-gap: 10px;
     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 22%, #000 74%, transparent);
   }
-  .daytake-hero-foot { font-size: .66rem; bottom: 0; }
+  .daytake-hero-foot { grid-row: 3; position: static; margin-top: 10px; font-size: .68rem; }
   .daytake-features { padding-block: 40px 45px; }
   .daytake-feature-grid { grid-template-columns: 1fr; gap: 30px; }
   .daytake-feature { display: grid; grid-template-columns: 47px 1fr; gap: 5px 16px; }
@@ -760,9 +761,11 @@ function readInitialFav(): boolean {
 export function DaytakeLandingPage({
   images,
   film,
+  loadFilm,
 }: {
   images: Readonly<Record<string, string>>;
-  film: string;
+  film?: string;
+  loadFilm?: () => Promise<string>;
 }) {
   const minPrice = useMemo(() => Math.min(...PRODUCTS.map((p) => p.price)), []);
 
@@ -886,6 +889,7 @@ export function DaytakeLandingPage({
   const [selected, setSelected] = useState<ShowcaseItem | null>(null);
   const [addedNotice, setAddedNotice] = useState(false);
   const [showFilm, setShowFilm] = useState(false);
+  const [filmSrc, setFilmSrc] = useState<string | null>(film ?? null);
   const [motionPaused, setMotionPaused] = useState(false);
   const [saved, setSaved] = useState<boolean>(readInitialFav);
   const [fullFrame, setFullFrame] = useState(false);
@@ -909,6 +913,13 @@ export function DaytakeLandingPage({
   function openItem(item: ShowcaseItem) {
     setAddedNotice(false);
     setSelected(item);
+  }
+
+  function openFilm() {
+    setShowFilm(true);
+    if (!filmSrc && loadFilm) {
+      loadFilm().then(setFilmSrc).catch(() => setFilmSrc(null));
+    }
   }
 
   function handleAddToCart(product: StoreProduct) {
@@ -943,20 +954,20 @@ export function DaytakeLandingPage({
             return;
           }
 
-          const counterValue = { value: 24000 };
+          const counterValue = { value: 32000 };
           const intro = gsap.timeline({ defaults: { ease: "power2.out" } });
           intro
             .fromTo(
               select(".daytake-hero-cta"),
-              { opacity: 0.45, backgroundColor: "#e9a397" },
-              { opacity: 1, backgroundColor: "#c43b2c", duration: 1.15 },
+              { opacity: 0.9, y: 6 },
+              { opacity: 1, y: 0, duration: 0.65 },
               0
             )
             .to(
               counterValue,
               {
                 value: minPrice,
-                duration: 2.2,
+                duration: 0.9,
                 ease: "power2.out",
                 onUpdate: () => {
                   if (counter.current) {
@@ -964,7 +975,7 @@ export function DaytakeLandingPage({
                   }
                 },
               },
-              0.1
+              0.05
             );
 
           const unfurl = gsap.timeline({
@@ -1371,6 +1382,7 @@ export function DaytakeLandingPage({
               src="assets/logo-veloura-cake.png?v=2"
               width={300}
               height={250}
+              fetchPriority="high"
               alt="Veloura Cake"
             />
           </span>
@@ -1416,6 +1428,8 @@ export function DaytakeLandingPage({
                             width={item.width}
                             height={item.height}
                             className="daytake-mosaic-tile"
+                            loading={copy === 0 ? "eager" : "lazy"}
+                            decoding="async"
                             fetchPriority={index === 1 && copy === 0 && idx === 0 ? "high" : "auto"}
                           />
                         ))}
@@ -1529,7 +1543,7 @@ export function DaytakeLandingPage({
                   className="daytake-editorial-open"
                   type="button"
                   aria-label="Putar cuplikan dapur Veloura"
-                  onClick={() => setShowFilm(true)}
+                  onClick={openFilm}
                 >
                   <Play fill="currentColor" aria-hidden="true" />
                 </button>
@@ -1620,7 +1634,7 @@ export function DaytakeLandingPage({
               <a className="daytake-primary" href="katalog.html">
                 Buka Katalog Kue <ArrowRight aria-hidden="true" />
               </a>
-              <button className="daytake-watch" type="button" onClick={() => setShowFilm(true)}>
+              <button className="daytake-watch" type="button" onClick={openFilm}>
                 <span>
                   <Play fill="currentColor" aria-hidden="true" />
                 </span>
@@ -1812,15 +1826,21 @@ export function DaytakeLandingPage({
 
       {showFilm && (
         <PreviewDialog label="Cuplikan Dapur Veloura" onClose={() => setShowFilm(false)}>
-          <video
-            className="daytake-studio-film"
-            src={film}
-            poster={editorial.src}
-            controls
-            autoPlay
-            muted
-            playsInline
-          />
+          {filmSrc ? (
+            <video
+              className="daytake-studio-film"
+              src={filmSrc}
+              poster={editorial.src}
+              controls
+              autoPlay
+              muted
+              playsInline
+            />
+          ) : (
+            <p role="status" style={{ padding: "48px 24px", textAlign: "center", color: "var(--muted)" }}>
+              Memuat cuplikan...
+            </p>
+          )}
           <div className="daytake-dialog-info">
             <div className="daytake-dialog-copy">
               <h2>Cuplikan Dapur Veloura.</h2>

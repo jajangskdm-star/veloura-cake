@@ -9,6 +9,15 @@ const rootDir = fileURLToPath(new URL(".", import.meta.url));
 function copyStaticStorefront(): Plugin {
   return {
     name: "copy-static-storefront",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        return html.replace(
+          "</head>",
+          '  <link rel="preload" as="image" href="assets/logo-veloura-cake.png?v=2">\n</head>'
+        );
+      },
+    },
     closeBundle() {
       const distDir = path.resolve(rootDir, "dist");
       for (const dir of ["assets", "styles", "scripts"]) {

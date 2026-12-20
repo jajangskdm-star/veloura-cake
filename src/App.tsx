@@ -1,5 +1,4 @@
 import { DaytakeLandingPage } from "@/components/ui/daytake-photo-landing";
-import { STUDIO_FILM } from "@/data/film";
 
 const images: Record<string, string> = {
   "assets/images/hero-cake.jpg": "assets/images/hero-cake.jpg",
@@ -16,5 +15,10 @@ const images: Record<string, string> = {
 };
 
 export default function App() {
-  return <DaytakeLandingPage images={images} film={STUDIO_FILM} />;
+  return (
+    <DaytakeLandingPage
+      images={images}
+      loadFilm={() => import("@/data/film").then((m) => m.STUDIO_FILM)}
+    />
+  );
 }
