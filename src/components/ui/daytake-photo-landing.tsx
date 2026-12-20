@@ -15,9 +15,11 @@ import {
   Heart,
   Image as ImageIcon,
   MessageCircle,
+  Minus,
   Moon,
   Pause,
   Play,
+  Plus,
   ShoppingBag,
   Sparkles,
   Sun,
@@ -41,8 +43,12 @@ import {
   addToCart,
   calculateCartTotals,
   loadState,
+  removeItem,
+  sanitizeCartItems,
   saveState,
   toggleFavorite,
+  updateItemNote,
+  updateItemQty,
 } from "../../../scripts/cart.js";
 import type { CartItem, StoreProduct } from "@/types/store";
 import {
@@ -50,6 +56,12 @@ import {
   buildPromoMessage,
   buildWhatsAppUrl,
 } from "../../../scripts/whatsapp.js";
+import {
+  VelouraCartDrawer,
+  VelouraCatalogSection,
+  VelouraCustomOrderSection,
+  shopStyles,
+} from "./veloura-shop";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, MotionPathPlugin);
 
@@ -630,7 +642,7 @@ body { background: var(--outer); overflow-x: clip; }
   .veloura-logo-img { height: 34px; }
   .daytake-header nav { gap: 12px; font-size: .74rem; }
   .daytake-header nav a:nth-child(1),
-  .daytake-header nav a:nth-child(3) { display: none; }
+  .daytake-header nav a:nth-child(4) { display: none; }
   .daytake-header-actions { gap: 2px; }
   .daytake-header .preview-icon-button,
   .veloura-cart-link { min-width: 40px; width: 40px; height: 40px; min-height: 40px; }
@@ -745,16 +757,16 @@ interface ShowcaseItem {
   isPromo?: boolean;
 }
 
-function readCartQty(): number {
-  if (typeof window === "undefined") return 0;
-  const items = loadState(window.localStorage, STORAGE_KEYS.cart, []) as CartItem[];
-  return calculateCartTotals(items, PRODUCTS).totalQty;
+function readInitialCart(): CartItem[] {
+  if (typeof window === "undefined") return [];
+  const raw = loadState(window.localStorage, STORAGE_KEYS.cart, []);
+  return sanitizeCartItems(raw) as CartItem[];
 }
 
-function readInitialFav(): boolean {
-  if (typeof window === "undefined") return false;
-  const favs = loadState(window.localStorage, STORAGE_KEYS.favorites, []) as string[];
-  return favs.includes("vc-01");
+function readInitialFavorites(): string[] {
+  if (typeof window === "undefined") return [];
+  const raw = loadState(window.localStorage, STORAGE_KEYS.favorites, []);
+  return Array.isArray(raw) ? raw.filter((id): id is string => typeof id === "string") : [];
 }
 
 /** Full editorial landing page adapted for Veloura Cake. */
@@ -865,10 +877,10 @@ export function DaytakeLandingPage({
   ];
 
   const categoryCards = [
-    { item: byId["vc-01"], name: "Whole Cake", priceTag: "Mulai Rp 245rb", specialty: "Ulang tahun & perayaan", color: "lavender", tilt: -8 },
-    { item: byId["vc-03"], name: "Slice Cake", priceTag: "Mulai Rp 38rb", specialty: "Red velvet & matcha", color: "pink", tilt: 6 },
-    { item: byId["vc-05"], name: "Cupcakes", priceTag: "Rp 115rb / box", specialty: "Isi 6 buttercream segar", color: "cream", tilt: -5 },
-    { item: byId["vc-06"], name: "Dessert Box", priceTag: "Mulai Rp 68rb", specialty: "Tiramisu & cheesecake", color: "yellow", tilt: 8 },
+    { categoryId: "whole-cake", name: "Whole Cake", item: byId["vc-01"], priceTag: "Mulai Rp 245rb", specialty: "Ulang tahun & perayaan", color: "lavender", tilt: -8 },
+    { categoryId: "slice-cake", name: "Slice Cake", item: byId["vc-03"], priceTag: "Mulai Rp 38rb", specialty: "Red velvet & matcha", color: "pink", tilt: 6 },
+    { categoryId: "cupcakes", name: "Cupcakes", item: byId["vc-05"], priceTag: "Rp 115rb / box", specialty: "Isi 6 buttercream segar", color: "cream", tilt: -5 },
+    { categoryId: "dessert-box", name: "Dessert Box", item: byId["vc-06"], priceTag: "Mulai Rp 68rb", specialty: "Tiramisu & cheesecake", color: "yellow", tilt: 8 },
   ];
 
   const waves = [
@@ -887,13 +899,22 @@ export function DaytakeLandingPage({
   const waveform = [5, 11, 18, 9, 22, 15, 8, 24, 30, 16, 23, 11, 20, 28, 16, 9, 21, 32, 19, 25, 14, 7, 15, 23, 12, 29, 18, 8, 20, 13, 6, 11];
   const theme = usePreviewTheme("light");
   const [selected, setSelected] = useState<ShowcaseItem | null>(null);
+  const [dialogQty, setDialogQty] = useState(1);
+  const [dialogNote, setDialogNote] = useState("");
   const [addedNotice, setAddedNotice] = useState(false);
   const [showFilm, setShowFilm] = useState(false);
   const [filmSrc, setFilmSrc] = useState<string | null>(film ?? null);
   const [motionPaused, setMotionPaused] = useState(false);
-  const [saved, setSaved] = useState<boolean>(readInitialFav);
+  const [favorites, setFavorites] = useState<string[]>(readInitialFavorites);
   const [fullFrame, setFullFrame] = useState(false);
-  const [cartQty, setCartQty] = useState<number>(readCartQty);
+  const [cart, setCart] = useState<CartItem[]>(readInitialCart);
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [cartOpen, setCartOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<number | null>(null);
+
+  const saved = favorites.includes("vc-01");
+  const cartQty = useMemo(() => calculateCartTotals(cart, PRODUCTS).totalQty, [cart]);
 
   const root = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement>(null);
@@ -903,16 +924,41 @@ export function DaytakeLandingPage({
 
   useEffect(() => {
     function syncStorage() {
-      setCartQty(readCartQty());
-      setSaved(readInitialFav());
+      setCart(readInitialCart());
+      setFavorites(readInitialFavorites());
     }
     window.addEventListener("storage", syncStorage);
-    return () => window.removeEventListener("storage", syncStorage);
+    return () => {
+      window.removeEventListener("storage", syncStorage);
+      if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    };
   }, []);
 
+  function showToast(message: string) {
+    setToast(message);
+    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 3200);
+  }
+
   function openItem(item: ShowcaseItem) {
+    setDialogQty(1);
+    setDialogNote("");
     setAddedNotice(false);
     setSelected(item);
+  }
+
+  function openProduct(product: StoreProduct) {
+    openItem(byId[product.id] ?? {
+      id: product.id,
+      title: product.name,
+      categoryLabel: `${product.categoryLabel} (${product.unit})`,
+      description: product.description,
+      src: images[product.image] ?? product.image,
+      width: product.width,
+      height: product.height,
+      kind: "cake",
+      product,
+    });
   }
 
   function openFilm() {
@@ -922,19 +968,44 @@ export function DaytakeLandingPage({
     }
   }
 
-  function handleAddToCart(product: StoreProduct) {
-    const current = loadState(window.localStorage, STORAGE_KEYS.cart, []) as CartItem[];
-    const next = addToCart(current, product.id, 1, "");
+  function commitCart(next: CartItem[]) {
+    setCart(next);
     saveState(window.localStorage, STORAGE_KEYS.cart, next);
-    setCartQty(calculateCartTotals(next, PRODUCTS).totalQty);
-    setAddedNotice(true);
   }
 
-  function handleToggleFavorite() {
-    const current = loadState(window.localStorage, STORAGE_KEYS.favorites, []) as string[];
-    const next = toggleFavorite(current, "vc-01");
+  function handleAddToCart(product: StoreProduct, qty = 1, note = "", showInline = false) {
+    const next = addToCart(cart, product.id, qty, note) as CartItem[];
+    commitCart(next);
+    if (showInline) setAddedNotice(true);
+    showToast(`${product.name} ditambahkan ke keranjang.`);
+  }
+
+  function handleUpdateQty(lineKey: string, nextQty: number) {
+    const next = updateItemQty(cart, lineKey, nextQty) as CartItem[];
+    commitCart(next);
+  }
+
+  function handleUpdateNote(lineKey: string, nextNote: string) {
+    const res = updateItemNote(cart, lineKey, nextNote) as { items: CartItem[]; merged: boolean };
+    commitCart(res.items);
+    if (res.merged) showToast("Item dengan catatan sama digabungkan.");
+  }
+
+  function handleRemoveItem(lineKey: string) {
+    const next = removeItem(cart, lineKey) as CartItem[];
+    commitCart(next);
+    showToast("Item dihapus dari keranjang.");
+  }
+
+  function handleToggleFavorite(productId = "vc-01") {
+    const next = toggleFavorite(favorites, productId) as string[];
+    setFavorites(next);
     saveState(window.localStorage, STORAGE_KEYS.favorites, next);
-    setSaved(next.includes("vc-01"));
+  }
+
+  function jumpToCategory(categoryId: string) {
+    setActiveCategory(categoryId);
+    document.getElementById("katalog")?.scrollIntoView({ behavior: "smooth" });
   }
 
   useGSAP(
@@ -1348,7 +1419,7 @@ export function DaytakeLandingPage({
     ? selected.product
       ? buildWhatsAppUrl(
           WA_CONFIG.phoneNumber,
-          buildDirectProductMessage(selected.product, 1, "", WA_CONFIG.storeName)
+          buildDirectProductMessage(selected.product, dialogQty, dialogNote, WA_CONFIG.storeName)
         )
       : selected.isPromo
         ? buildWhatsAppUrl(WA_CONFIG.phoneNumber, buildPromoMessage(PROMO_PACKAGE, WA_CONFIG.storeName))
@@ -1359,8 +1430,8 @@ export function DaytakeLandingPage({
     : "#";
 
   return (
-    <div className="daytake" ref={root} id="top" data-motion-paused={motionPaused || !!selected || showFilm}>
-      <style>{pageStyles}</style>
+    <div className="daytake" ref={root} id="top" data-motion-paused={motionPaused || !!selected || showFilm || cartOpen}>
+      <style>{pageStyles + shopStyles + "\n.veloura-cart-link { border: 0; background: transparent; padding: 0; cursor: pointer; }\n"}</style>
       <a className="preview-skip" href="#library">
         Lewati ke galeri kue
       </a>
@@ -1391,14 +1462,15 @@ export function DaytakeLandingPage({
         <nav aria-label="Navigasi utama">
           <a href="#about">Keunggulan</a>
           <a href="#library">Koleksi</a>
-          <a href="#portraits">Kategori</a>
-          <a href="katalog.html">Buka Katalog</a>
+          <a href="#katalog">Katalog</a>
+          <a href="#custom-order">Custom</a>
         </nav>
         <div className="daytake-header-actions">
-          <a
+          <button
+            type="button"
             className="veloura-cart-link"
-            href="katalog.html#katalog"
-            aria-label={cartQty > 0 ? `Buka keranjang di katalog (${cartQty} item)` : "Buka keranjang di katalog"}
+            onClick={() => setCartOpen(true)}
+            aria-label={cartQty > 0 ? `Buka keranjang (${cartQty} item)` : "Buka keranjang"}
           >
             <ShoppingBag aria-hidden="true" />
             {cartQty > 0 && (
@@ -1406,7 +1478,7 @@ export function DaytakeLandingPage({
                 {cartQty}
               </span>
             )}
-          </a>
+          </button>
           <ThemeToggle {...theme} />
         </div>
       </header>
@@ -1447,8 +1519,8 @@ export function DaytakeLandingPage({
               <span>Rasa hangat.</span>
             </h1>
             <p>Kue artisanal buatan dapur Veloura Cake, dipanggang per pesanan dan langsung dipesan lewat WhatsApp.</p>
-            <a href="katalog.html" className="daytake-primary daytake-hero-cta">
-              Belanja di Katalog <ArrowRight aria-hidden="true" />
+            <a href="#katalog" className="daytake-primary daytake-hero-cta">
+              Belanja Sekarang <ArrowRight aria-hidden="true" />
             </a>
             <div className="daytake-counter">
               <span className="daytake-counter-icon">
@@ -1564,7 +1636,7 @@ export function DaytakeLandingPage({
                   type="button"
                   aria-label={saved ? "Hapus Strawberry Shortcake dari favorit" : "Simpan Strawberry Shortcake ke favorit"}
                   aria-pressed={saved}
-                  onClick={handleToggleFavorite}
+                  onClick={() => handleToggleFavorite("vc-01")}
                 >
                   {saved ? <Check aria-hidden="true" /> : <Heart aria-hidden="true" />}
                 </button>
@@ -1631,8 +1703,8 @@ export function DaytakeLandingPage({
               hampers bersama tim kami di WhatsApp.
             </p>
             <div className="daytake-editorial-actions">
-              <a className="daytake-primary" href="katalog.html">
-                Buka Katalog Kue <ArrowRight aria-hidden="true" />
+              <a className="daytake-primary" href="#custom-order">
+                Konsultasi Custom <ArrowRight aria-hidden="true" />
               </a>
               <button className="daytake-watch" type="button" onClick={openFilm}>
                 <span>
@@ -1697,13 +1769,13 @@ export function DaytakeLandingPage({
               </span>
             ))}
             <ul className="daytake-creators">
-              {categoryCards.map(({ item, name, priceTag, specialty, color, tilt }) => (
+              {categoryCards.map(({ categoryId, item, name, priceTag, specialty, color, tilt }) => (
                 <li className="daytake-creator-arrival" key={name}>
                   <button
                     className="daytake-creator"
                     type="button"
-                    onClick={() => openItem(item)}
-                    aria-label={`Lihat kategori ${name}`}
+                    onClick={() => jumpToCategory(categoryId)}
+                    aria-label={`Filter katalog ${name}`}
                   >
                     <span
                       className={"daytake-creator-plate " + color}
@@ -1727,10 +1799,25 @@ export function DaytakeLandingPage({
               ))}
             </ul>
           </div>
-          <a className="daytake-text-link" href="katalog.html">
+          <a
+            className="daytake-text-link"
+            href="#katalog"
+            onClick={() => setActiveCategory("all")}
+          >
             Lihat semua 8 menu di katalog <ArrowUpRight aria-hidden="true" />
           </a>
         </section>
+
+        <VelouraCatalogSection
+          activeCategory={activeCategory}
+          onSelectCategory={setActiveCategory}
+          favorites={favorites}
+          onToggleFavorite={handleToggleFavorite}
+          onOpenProduct={openProduct}
+          onQuickAdd={(product) => handleAddToCart(product, 1, "", false)}
+        />
+
+        <VelouraCustomOrderSection />
       </main>
 
       <footer className="daytake-footer daytake-wrap">
@@ -1753,8 +1840,9 @@ export function DaytakeLandingPage({
         <nav aria-label="Navigasi footer">
           <a href="#about">Keunggulan</a>
           <a href="#library">Koleksi</a>
-          <a href="katalog.html">Katalog</a>
-          <a href="katalog.html#custom-order">Custom Cake</a>
+          <a href="#katalog">Katalog</a>
+          <a href="#portraits">Kategori</a>
+          <a href="#custom-order">Custom Cake</a>
           <a href="design-system.html">Sistem Desain</a>
         </nav>
         <small className="daytake-demo-note">
@@ -1778,46 +1866,93 @@ export function DaytakeLandingPage({
               {selected.product && <div className="daytake-dialog-price">{formatRupiah(selected.product.price)}</div>}
               <p>{selected.description}</p>
             </div>
+            {selected.product && (
+              <div className="veloura-dialog-controls">
+                <div className="veloura-stepper">
+                  <button
+                    type="button"
+                    aria-label="Kurangi jumlah"
+                    disabled={dialogQty <= 1}
+                    onClick={() => setDialogQty((q) => Math.max(1, q - 1))}
+                  >
+                    <Minus aria-hidden="true" />
+                  </button>
+                  <span>{dialogQty}</span>
+                  <button
+                    type="button"
+                    aria-label="Tambah jumlah"
+                    disabled={dialogQty >= 99}
+                    onClick={() => setDialogQty((q) => Math.min(99, q + 1))}
+                  >
+                    <Plus aria-hidden="true" />
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  className="veloura-dialog-note"
+                  maxLength={120}
+                  value={dialogNote}
+                  onChange={(event) => setDialogNote(event.target.value)}
+                  placeholder="Catatan ucapan di kue (opsional)"
+                  aria-label="Catatan ucapan di kue"
+                />
+              </div>
+            )}
             <div className="daytake-dialog-actions">
               {selected.product ? (
                 <>
                   <button
                     type="button"
                     className="daytake-secondary"
-                    onClick={() => handleAddToCart(selected.product!)}
+                    onClick={() => handleAddToCart(selected.product!, dialogQty, dialogNote, true)}
                   >
                     <ShoppingBag aria-hidden="true" />
                     Tambah ke Keranjang
                   </button>
                   <a
-                    className="daytake-primary"
+                    className="veloura-wa-btn"
                     href={dialogWaHref}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Pesan via WhatsApp <ArrowUpRight aria-hidden="true" />
+                    <MessageCircle aria-hidden="true" />
+                    Pesan via WhatsApp
                   </a>
                 </>
               ) : (
                 <>
-                  <a className="daytake-secondary" href="katalog.html">
-                    Buka Katalog
+                  <a
+                    className="daytake-secondary"
+                    href="#katalog"
+                    onClick={() => setSelected(null)}
+                  >
+                    Lihat Katalog
                   </a>
                   <a
-                    className="daytake-primary"
+                    className="veloura-wa-btn"
                     href={dialogWaHref}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Tanya via WhatsApp <ArrowUpRight aria-hidden="true" />
+                    <MessageCircle aria-hidden="true" />
+                    Tanya via WhatsApp
                   </a>
                 </>
               )}
             </div>
             {addedNotice && selected.product && (
               <div className="daytake-dialog-added" role="status" aria-live="polite">
-                {selected.product.name} ditambahkan ke keranjang ({cartQty} item).{" "}
-                <a href="katalog.html#katalog">Lihat Keranjang</a>
+                {selected.product.name} ({dialogQty}x) ditambahkan ke keranjang ({cartQty} item).{" "}
+                <button
+                  type="button"
+                  style={{ border: 0, background: "transparent", color: "inherit", fontWeight: 800, textDecoration: "underline", padding: 0 }}
+                  onClick={() => {
+                    setSelected(null);
+                    setCartOpen(true);
+                  }}
+                >
+                  Buka Keranjang
+                </button>
               </div>
             )}
           </div>
@@ -1848,6 +1983,23 @@ export function DaytakeLandingPage({
             </div>
           </div>
         </PreviewDialog>
+      )}
+      <VelouraCartDrawer
+        open={cartOpen}
+        items={cart}
+        onClose={() => setCartOpen(false)}
+        onUpdateQty={handleUpdateQty}
+        onUpdateNote={handleUpdateNote}
+        onRemoveItem={handleRemoveItem}
+      />
+
+      {toast && (
+        <div className="veloura-toast" role="status" aria-live="polite">
+          <span>{toast}</span>
+          <button type="button" onClick={() => setToast(null)}>
+            Tutup
+          </button>
+        </div>
       )}
     </div>
   );

@@ -32,15 +32,6 @@
         ],
         "createdAt": "2026-12-19T22:24:01.997Z",
         "reason": "user confirmed: opsi 2 Warm Cream selected to match uploaded Veloura Cake logo"
-      },
-      {
-        "rule": "cream-palette",
-        "value": "*",
-        "files": [
-          "katalog.html"
-        ],
-        "createdAt": "2026-12-20T00:55:00.000Z",
-        "reason": "user confirmed: moved existing Warm Cream storefront from index.html to katalog.html"
       }
     ]
   }

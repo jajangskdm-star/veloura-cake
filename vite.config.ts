@@ -27,7 +27,7 @@ function copyStaticStorefront(): Plugin {
           fs.cpSync(src, dest, { recursive: true, force: true });
         }
       }
-      for (const file of ["katalog.html", "design-system.html"]) {
+      for (const file of ["design-system.html"]) {
         const src = path.resolve(rootDir, file);
         const dest = path.resolve(distDir, file);
         if (fs.existsSync(src)) {
