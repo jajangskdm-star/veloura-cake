@@ -59,10 +59,10 @@
 }
 
 .navbar__logo {
-  width: 80px;
-  height: 53px;
+  width: auto;
+  height: 52px;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   border: 0;
   border-radius: 0;
   background-color: transparent;
@@ -1302,9 +1302,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 84px;
-  height: 56px;
-  padding: 4px 6px;
+  width: auto;
+  height: 58px;
+  padding: 6px 10px;
   overflow: hidden;
   border-radius: 14px;
   border: 1.5px solid var(--color-gold-400);
@@ -1313,7 +1313,7 @@
 }
 
 .footer-logo-badge img {
-  width: 100%;
+  width: auto;
   height: 100%;
   object-fit: contain;
 }
