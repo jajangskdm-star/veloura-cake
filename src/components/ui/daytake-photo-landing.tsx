@@ -637,9 +637,9 @@ body { background: var(--outer); overflow-x: clip; }
   .daytake { width: calc(100% - 16px); margin: 8px auto; border-radius: 13px; }
   .daytake-wrap { width: calc(100% - 36px); }
   .daytake-window-bar { height: 27px; padding-inline: 12px; font-size: 10px; }
-  .daytake-header { min-height: 66px; gap: 8px; }
-  .daytake-logo { font-size: 1.05rem; gap: 7px; }
-  .veloura-logo-img { height: 34px; }
+  .daytake-header { min-height: 64px; gap: 10px; }
+  .daytake-logo { font-size: .98rem; gap: 6px; white-space: nowrap; }
+  .veloura-logo-img { height: 30px; }
   .daytake-header nav { gap: 12px; font-size: .74rem; }
   .daytake-header nav a:nth-child(1),
   .daytake-header nav a:nth-child(4) { display: none; }
@@ -662,7 +662,8 @@ body { background: var(--outer); overflow-x: clip; }
     --mosaic-gap: 10px;
     mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 22%, #000 74%, transparent);
   }
-  .daytake-hero-foot { grid-row: 3; position: static; margin-top: 10px; font-size: .68rem; }
+  .daytake-hero-foot { grid-row: 3; position: static; margin-top: 10px; font-size: .7rem; flex-wrap: wrap; gap: 4px 16px; }
+  .daytake-hero-foot a { white-space: nowrap; flex: none; min-height: 36px; gap: 6px; }
   .daytake-features { padding-block: 40px 45px; }
   .daytake-feature-grid { grid-template-columns: 1fr; gap: 30px; }
   .daytake-feature { display: grid; grid-template-columns: 47px 1fr; gap: 5px 16px; }
@@ -731,6 +732,11 @@ body { background: var(--outer); overflow-x: clip; }
   .daytake-demo-note { font-size: .64rem; }
   .daytake-dialog-info { padding: 17px; }
   .daytake-dialog-info h2 { font-size: 1.18rem; }
+}
+
+@media (max-width: 480px) {
+  .daytake-header nav a:nth-child(2) { display: none; }
+  .daytake-hero-foot { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -931,6 +937,32 @@ export function DaytakeLandingPage({
     return () => {
       window.removeEventListener("storage", syncStorage);
       if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    let cancelled = false;
+    let rafId = 0;
+
+    function scrollToHash() {
+      if (cancelled) return;
+      const target = document.getElementById(hash);
+      if (!target) return;
+      ScrollTrigger.refresh();
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+
+    rafId = window.requestAnimationFrame(scrollToHash);
+    document.fonts?.ready.then(() => {
+      if (cancelled) return;
+      rafId = window.requestAnimationFrame(scrollToHash);
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
     };
   }, []);
 

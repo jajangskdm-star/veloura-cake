@@ -189,6 +189,9 @@ export const shopStyles = `
 .veloura-btn-detail {
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
 }
+:root[data-theme="dark"] .veloura-btn-detail {
+  border-color: #4b4662; background: #2b293d;
+}
 .veloura-btn-detail:hover { border-color: var(--blue); color: var(--blue); }
 .veloura-btn-add {
   border: 0; background: var(--accent); color: var(--accent-ink);
@@ -241,7 +244,11 @@ export const shopStyles = `
   border: 1px solid var(--line); border-radius: 10px;
   background: var(--surface); color: var(--ink); font: inherit; font-size: .86rem;
 }
-.veloura-field textarea { min-height: 82px; resize: vertical; }
+.veloura-field input::placeholder,
+.veloura-field textarea::placeholder {
+  color: var(--muted); font-style: normal;
+}
+.veloura-field textarea { min-height: 82px; resize: none; }
 .veloura-field [aria-invalid="true"] { border-color: #c43b2c; }
 .veloura-field-err {
   margin: 0; font-size: .74rem; font-weight: 600; color: #c43b2c;
@@ -513,8 +520,6 @@ export function VelouraCatalogSection({
                     alt={product.alt}
                     width={product.width}
                     height={product.height}
-                    loading="lazy"
-                    decoding="async"
                   />
                   <span className="veloura-card-tag">{product.categoryLabel}</span>
                   <button
@@ -631,43 +636,21 @@ export function VelouraCustomOrderSection() {
 
         <div className="veloura-form-box">
           <form className="veloura-form" onSubmit={handleSubmit} noValidate>
-            <div className="veloura-field">
-              <label htmlFor="custom-name">Nama Pemesan</label>
-              <input
-                id="custom-name"
-                type="text"
-                value={form.name}
-                onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
-                placeholder="Misal: Dina"
-                aria-invalid={!!errors.name}
-                aria-describedby={errors.name ? "custom-name-err" : undefined}
-              />
-              {errors.name && (
-                <p id="custom-name-err" className="veloura-field-err" role="alert">
-                  {errors.name}
-                </p>
-              )}
-            </div>
-
             <div className="veloura-form-row">
               <div className="veloura-field">
-                <label htmlFor="custom-event-type">Jenis Acara / Kue</label>
-                <select
-                  id="custom-event-type"
-                  value={form.eventType}
-                  onChange={(event) => setForm((prev) => ({ ...prev, eventType: event.target.value }))}
-                  aria-invalid={!!errors.eventType}
-                  aria-describedby={errors.eventType ? "custom-type-err" : undefined}
-                >
-                  {CUSTOM_ORDER_OPTIONS.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-                {errors.eventType && (
-                  <p id="custom-type-err" className="veloura-field-err" role="alert">
-                    {errors.eventType}
+                <label htmlFor="custom-name">Nama Pemesan</label>
+                <input
+                  id="custom-name"
+                  type="text"
+                  value={form.name}
+                  onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
+                  placeholder="Misal: Dina"
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "custom-name-err" : undefined}
+                />
+                {errors.name && (
+                  <p id="custom-name-err" className="veloura-field-err" role="alert">
+                    {errors.name}
                   </p>
                 )}
               </div>
@@ -689,6 +672,28 @@ export function VelouraCustomOrderSection() {
                   </p>
                 )}
               </div>
+            </div>
+
+            <div className="veloura-field">
+              <label htmlFor="custom-event-type">Jenis Acara / Kue</label>
+              <select
+                id="custom-event-type"
+                value={form.eventType}
+                onChange={(event) => setForm((prev) => ({ ...prev, eventType: event.target.value }))}
+                aria-invalid={!!errors.eventType}
+                aria-describedby={errors.eventType ? "custom-type-err" : undefined}
+              >
+                {CUSTOM_ORDER_OPTIONS.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              {errors.eventType && (
+                <p id="custom-type-err" className="veloura-field-err" role="alert">
+                  {errors.eventType}
+                </p>
+              )}
             </div>
 
             <div className="veloura-field">
